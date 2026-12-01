@@ -1,0 +1,26 @@
+name: Tyne Bridge visual QA
+on:
+  push:
+    branches: ['motion/tyne-bridge-v3']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser harness
+        run: |
+          npm install --prefix /tmp/pixuild-qa playwright@1.51.1
+          /tmp/pixuild-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture real WebGL frames
+        run: NODE_PATH=/tmp/pixuild-qa/node_modules node motion-lab/tyne-bridge/qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tyne-bridge-webgl-screenshots
+          path: bridge-qa/
