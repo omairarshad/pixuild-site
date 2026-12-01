@@ -55,10 +55,10 @@ for(let i=0;i<xs.length;i++)for(let z of zs){
 }
 for(let x of xs)for(let y of [1.63,4.33,7.03])bar([x,y,zs[0]],[x,y,zs[1]],.032,C.metal,.18+y*.02);
 // Architectural pixels suspended around the construction edge; sparse and purposeful.
-for(let i=0;i<17;i++){let x=-5.7+rand()*5,y=.65+rand()*8,z=2.75+rand()*1.1,s=.13+rand()*.37;box(x,y,z,s,s,.09,i%4===0?C.orange:i%3===0?C.ink:C.stone,.02+i*.012,.25+i*.018,[-2-rand()*3,rand()*3,1]);}
+for(let i=0;i<17;i++){let x=-5.7+rand()*5,y=.65+rand()*8,z=2.75+rand()*1.1,s=.13+rand()*.37;box(x,y,z,s,s,.09,i%4===0?C.orange:i%3===0?C.ink:C.stone,.02+i*.012,.25+i*.018,[-2-rand()*3,rand()*3,1]);blocks[blocks.length-1].floating=true;}
 const V=(x,y,z)=>[x,y,z],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
 const view=unit([.79,.47,1]),right=unit(cross([0,1,0],view)),up=cross(view,right),target=[0,3.95,0];let width=0,height=0,p=0,web=null,frame=0;
-function state(b,t){const q=smooth((t-b.start)/(b.end-b.start));return {x:b.x+b.offset[0]*(1-q),y:b.y+b.offset[1]*(1-q),z:b.z+b.offset[2]*(1-q),scale:b.start===0?1:mix(.045,1,q),q}}
+function state(b,t){const q=smooth((t-b.start)/(b.end-b.start));return {x:b.x+b.offset[0]*(1-q),y:b.y+b.offset[1]*(1-q),z:b.z+b.offset[2]*(1-q),scale:b.start===0||b.floating?1:mix(.045,1,q),q}}
 function basis(b){if(!b.direction)return [[1,0,0],[0,1,0],[0,0,1]];const y=b.direction,x=unit(cross(Math.abs(y[2])>.9?[1,0,0]:[0,0,1],y));return [x,y,cross(x,y)]}
 function project(a){let v=a.map((n,i)=>n-target[i]),s=Math.min(width/14.9,height/11.2);return [width*.51+dot(v,right)*s,height*.51-dot(v,up)*s,dot(v,view)]}
 function shade(hex,f){let n=parseInt(hex.slice(1),16);return 'rgb('+[n>>16,(n>>8)&255,n&255].map(x=>Math.min(255,Math.round(x*f))).join(',')+')'}
