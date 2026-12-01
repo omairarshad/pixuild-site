@@ -64,6 +64,9 @@ add(0,.16,-11.3,58,.38,3.8,'stone',0);
 // Small distant arch echoes the Quayside skyline, not a precise Millennium Bridge model.
 for(let i=0;i<24;i++){let x0=3+i*.37,x1=x0+.37;let y=x=>.45+2.35*Math.sqrt(Math.max(0,1-((x-7.44)/4.44)**2));rod(V(x0,y(x0),-7.5),V(x1,y(x1),-7.5),.055,.065,'stone2',0);}
 rod(V(3,.43,-7.5),V(11.88,.43,-7.5),.08,.25,'stone2',0);
+// Sculptural distant Quayside concert hall: three metallic vaulted volumes, atmospheric backdrop.
+for(let j=0;j<3;j++){let cx=9.0+j*2.0,cz=-10.8,rx=1.65,rz=1.55,ht=2.3-j*.24;for(let i=0;i<16;i++){let a=Math.PI*i/16,b=Math.PI*(i+1)/16;let p=V(cx+rx*Math.cos(a),.42+ht*Math.sin(a),cz),q=V(cx+rx*Math.cos(b),.42+ht*Math.sin(b),cz);rod(p,q,.07,.12,'edge',0);for(let k=0;k<6;k++){let z=cz-rz+k*.61,aa=V(p.x,p.y,z),bb=V(q.x,q.y,z);rod(aa,bb,.046,.052,'edge',0);if(i%2===0)rod(aa,aa.clone().add(V(0,0,.61)),.041,.041,'edge',0);}}add(cx,.45,cz,2.8,.55,2.8,'glass',0);}
+for(let j=0;j<28;j++){let x=-22+j*1.65;add(x,.29,-9.45,1.58,.35,.45,'joint',0);if(j%2===0)add(x,.78,-9.25,.095,.11,.09,'warm',0);}
 // Sparse real 3D cubes cluster at construction front. Each moves towards an authored bridge module.
 for(let i=0;i<360;i++){let t=i/359,x=-13.5+t*16,arc=arch(Math.max(-A,Math.min(A,x)),Z),lane=i%4,y=lane===0?Math.max(.23,arc.y*.35):lane===1?deck+(rand()-.5)*.8:arc.y+(rand()-.5)*.8,z=Z+(rand()-.5)*1.7,sz=.13+rand()*.32;pixel.push({x,y,z,s:sz,mat:i%5<2?'orange':i%3===0?'steel':'ivory',phase:phase(x),dx:-1.1-rand()*4.5,dy:(rand()-.5)*3.0,dz:.8+rand()*3.0});}
 const cube=new T.BoxGeometry(1,1,1),sets=[],dummy=new T.Object3D();
@@ -103,7 +106,7 @@ const water=new T.Reflector(new T.PlaneGeometry(100,74),{textureWidth:1024,textu
 const lampCanvas=document.createElement('canvas');lampCanvas.width=lampCanvas.height=128;const lc=lampCanvas.getContext('2d'),lg=lc.createRadialGradient(64,64,1,64,64,64);lg.addColorStop(0,'rgba(255,247,213,1)');lg.addColorStop(.09,'rgba(255,209,124,.9)');lg.addColorStop(.25,'rgba(255,136,42,.25)');lg.addColorStop(1,'rgba(255,100,20,0)');lc.fillStyle=lg;lc.fillRect(0,0,128,128);const lampTex=new T.CanvasTexture(lampCanvas);lampTex.encoding=T.sRGBEncoding;
 const halos=lampPositions.map(b=>{const m=new T.SpriteMaterial({map:lampTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0xffb978,opacity:.85});const o=new T.Sprite(m);o.position.set(b.x,b.y,b.z);o.scale.set(.66,.66,1);scene.add(o);return {b,o};});
 for(const z of [-2.6,2.6]){const l=new T.PointLight(0xffad59,28,5,2);l.position.set(13.5,1.5,z+1.25);scene.add(l);}
-const initial=.52,PLAY_MS=12000;let progress=initial,manual=false,raf=0;
+const initial=.60,PLAY_MS=12000;let progress=initial,manual=false,raf=0;
 function update(t){progress=clamp(t);slider.value=Math.round(progress*100);out.value=String(Math.round(progress*100)).padStart(2,'0')+'%';
  for(const {mesh,list,px} of sets){
   list.forEach((b,i)=>{let f=b.phase<=0?1:ease((progress-b.phase)/.15);dummy.position.copy(b.p);dummy.scale.copy(b.s).multiplyScalar(Math.max(.0001,f));dummy.quaternion.copy(b.q);if(f<1&&b.phase>0){dummy.position.x-=.38*(1-f);dummy.position.y+=.5*(1-f);}dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
