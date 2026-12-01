@@ -75,11 +75,11 @@ for(const k of Object.keys(palette)){
 }
 // Water: transparent surface over mirrored geometry, layered directional ripples and a warm horizon.
 const water=new T.Mesh(new T.PlaneGeometry(100,74,1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{},vertexShader:'varying vec3 wp;void main(){vec4 p=modelMatrix*vec4(position,1.);wp=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'varying vec3 wp;void main(){float z=wp.z;float a=sin(z*13.+sin(wp.x*1.8)*1.5);float b=sin(z*29.+wp.x*.9);float r=pow(max(0.,a*.65+b*.35),7.);float horizon=smoothstep(-17.,19.,z);vec3 c=mix(vec3(.67,.47,.36),vec3(.91,.76,.62),horizon);float gleam=exp(-abs(wp.x-9.)*.38)*r;gl_FragColor=vec4(c+vec3(.20,.16,.09)*r+vec3(.16,.09,.035)*gleam,.49+.23*r); }'}));water.rotation.x=-Math.PI/2;water.position.y=.025;water.renderOrder=2;scene.add(water);
-const flip=new T.Matrix4().makeScale(1,-1,1),mir=new T.Matrix4();
+
 let progress=.64,manual=false,raf=0;
 function update(t){progress=clamp(t);slider.value=Math.round(progress*100);out.value=String(Math.round(progress*100)).padStart(2,'0')+'%';
  for(const {mesh,reflected,list,px} of sets){
-  list.forEach((b,i)=>{let f=b.phase<=0?1:ease((progress-b.phase)/.15);dummy.position.copy(b.p);dummy.scale.copy(b.s).multiplyScalar(Math.max(.0001,f));dummy.quaternion.copy(b.q);if(f<1&&b.phase>0){dummy.position.x-=.38*(1-f);dummy.position.y+=.5*(1-f);}dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);mir.multiplyMatrices(flip,dummy.matrix); // negative determinant is unsupported by instancing: use reflected position and normal orientation instead.
+  list.forEach((b,i)=>{let f=b.phase<=0?1:ease((progress-b.phase)/.15);dummy.position.copy(b.p);dummy.scale.copy(b.s).multiplyScalar(Math.max(.0001,f));dummy.quaternion.copy(b.q);if(f<1&&b.phase>0){dummy.position.x-=.38*(1-f);dummy.position.y+=.5*(1-f);}dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);// Reflect position and orientation without unsupported negative instance scales.
    dummy.position.y=-dummy.position.y;dummy.quaternion.set(-b.q.x,b.q.y,-b.q.z,b.q.w);dummy.updateMatrix();reflected.setMatrixAt(i,dummy.matrix);
   });
   px.forEach((b,j)=>{let i=list.length+j,k=ease((progress-b.phase+.14)/.24),vis=(1-k)*(progress>.04?1:.7);dummy.position.set(b.x+b.dx*(1-k),Math.max(.11,b.y+b.dy*(1-k)),b.z+b.dz*(1-k));dummy.rotation.set(.25*(1-k),.4*(1-k),.18*(1-k));dummy.scale.setScalar(Math.max(.0001,b.s*vis));dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);dummy.position.y=-dummy.position.y;dummy.updateMatrix();reflected.setMatrixAt(i,dummy.matrix);});
@@ -87,8 +87,8 @@ function update(t){progress=clamp(t);slider.value=Math.round(progress*100);out.v
  }
  renderer.render(scene,camera);
 }
-function resize(){let w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;const mobile=w<760;camera.fov=mobile?49:38;
- if(mobile){camera.position.set(-16,6,38);camera.lookAt(0,8.2,0);}else{camera.position.set(-15,5.4,34);camera.lookAt(-5.6,5.15,0);}camera.updateProjectionMatrix();update(progress);}
+function resize(){let w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;const mobile=w<760;camera.fov=mobile?49:36;
+ if(mobile){camera.position.set(-16,6,38);camera.lookAt(0,8.2,0);}else{camera.position.set(-20,1.0,31);camera.lookAt(-7.7,5.55,0);}camera.updateProjectionMatrix();update(progress);}
 let scrollRaf=0;addEventListener('scroll',()=>{if(manual||reduced.matches||scrollRaf)return;scrollRaf=requestAnimationFrame(()=>{scrollRaf=0;let r=journey.getBoundingClientRect();update(.64+.36*clamp(-r.top/Math.max(1,journey.offsetHeight-innerHeight)));})},{passive:true});
 slider.addEventListener('input',()=>{manual=true;cancelAnimationFrame(raf);update(Number(slider.value)/100);});addEventListener('wheel',()=>{manual=false;cancelAnimationFrame(raf)},{passive:true});addEventListener('touchstart',e=>{if(e.target!==slider){manual=false;cancelAnimationFrame(raf)}},{passive:true});
 document.querySelector('#play').addEventListener('click',()=>{manual=true;cancelAnimationFrame(raf);if(reduced.matches){update(1);return}const start=performance.now();function tick(now){let p=clamp((now-start)/4600);update(p);if(p<1)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)});
