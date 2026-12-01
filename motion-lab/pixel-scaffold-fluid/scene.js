@@ -1,0 +1,35 @@
+(()=>{'use strict';
+const T=window.THREE,canvas=document.querySelector('#gl'),visual=document.querySelector('#visual'),slider=document.querySelector('#scrub'),pct=document.querySelector('#percent'),section=document.querySelector('#journey'),engine=document.querySelector('#engine'),status=document.querySelector('#status'),play=document.querySelector('#play'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)},color=s=>new T.Color(s).convertSRGBToLinear();
+if(!T){engine.textContent='Three.js missing';return}
+let renderer;try{renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})}catch(e){engine.textContent='WebGL unavailable';status.textContent='This browser cannot render the pavilion.';return}
+renderer.setClearColor(0xf7f3eb,0);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;renderer.physicallyCorrectLights=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-9,9,6,-6,.1,100),target=new T.Vector3(0,2,0);
+camera.position.set(10,8.8,22);camera.lookAt(target);
+scene.add(new T.HemisphereLight(0xfff4e6,0x8b7964,1.25));
+const sun=new T.DirectionalLight(0xffe6ce,2.6);sun.position.set(-7,13,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-12,right:12,top:10,bottom:-10,near:.1,far:45});sun.shadow.normalBias=.018;sun.shadow.bias=-.00015;sun.shadow.radius=4;scene.add(sun);
+const fill=new T.DirectionalLight(0xe1ebff,.72);fill.position.set(8,8,2);scene.add(fill);
+const studio=document.createElement('canvas');studio.width=1024;studio.height=512;const ctx=studio.getContext('2d');let grad=ctx.createLinearGradient(0,0,0,512);grad.addColorStop(0,'#bfcddb');grad.addColorStop(.43,'#e8d7bd');grad.addColorStop(.54,'#a28d75');grad.addColorStop(1,'#514a42');ctx.fillStyle=grad;ctx.fillRect(0,0,1024,512);ctx.fillStyle='#fff7e9';ctx.fillRect(80,70,270,140);ctx.fillStyle='#d7e5f6';ctx.fillRect(650,110,140,120);
+let texture=new T.CanvasTexture(studio);texture.encoding=T.sRGBEncoding;texture.mapping=T.EquirectangularReflectionMapping;const pmrem=new T.PMREMGenerator(renderer),env=pmrem.fromEquirectangular(texture);scene.environment=env.texture;texture.dispose();pmrem.dispose();
+const ground=new T.Mesh(new T.PlaneGeometry(70,60),new T.ShadowMaterial({color:0x514333,opacity:.22,depthWrite:false}));ground.rotation.x=-Math.PI/2;ground.position.y=-.045;ground.receiveShadow=true;scene.add(ground);
+// Soft radial contact shadow, no rectangular plane edge.
+const sh=document.createElement('canvas');sh.width=256;sh.height=256;let c=sh.getContext('2d'),g=c.createRadialGradient(128,128,15,128,128,125);g.addColorStop(0,'rgba(64,45,30,.26)');g.addColorStop(.57,'rgba(64,45,30,.17)');g.addColorStop(1,'rgba(64,45,30,0)');c.fillStyle=g;c.fillRect(0,0,256,256);const contact=new T.Mesh(new T.PlaneGeometry(20,11),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.position.y=-.035;scene.add(contact);
+const data=pavilion(),mats={},items=[];
+for(const [key,m] of Object.entries(data.materials))mats[key]=new T.MeshStandardMaterial({color:color(m.color),roughness:m.rough,metalness:m.metal||0,side:T.DoubleSide,envMapIntensity:key==='glass'||key==='bronze'?.95:.53,emissive:m.emit?color(m.emit):0,emissiveIntensity:m.emit?1.0:0});
+const glazing=new T.MeshPhysicalMaterial({color:color('#776c5b'),roughness:.19,metalness:.22,transparent:true,opacity:.68,depthWrite:false,side:T.DoubleSide,clearcoat:.7,clearcoatRoughness:.17,envMapIntensity:1.15});
+for(const [i,p] of data.parts.entries()){let geom=new T.BufferGeometry(),positions=p.pos.map((v,j)=>v-p.center[j%3]);geom.setAttribute('position',new T.Float32BufferAttribute(positions,3));geom.setIndex(p.idx);geom.computeVertexNormals();let mesh=new T.Mesh(geom,p.kind==='glass'?glazing:mats[p.mat]);mesh.castShadow=p.kind!=='glass'&&p.mat!=='light';mesh.receiveShadow=p.kind!=='glass';mesh.position.set(...p.center);scene.add(mesh);items.push({p,mesh,i})}
+const interior=[];for(const x of [-3,0,3]){let l=new T.PointLight(0xffb776,18,7,2);l.position.set(x,1.55,.9);scene.add(l);interior.push(l)}
+let p=.05,manual=false,frame=0;function draw(t){p=clamp(t);slider.value=Math.round(p*100);pct.value=String(Math.round(p*100)).padStart(2,'0')+'%';document.querySelectorAll('.step').forEach((e,i)=>e.classList.toggle('active',i===(p<.34?0:p<.7?1:2)));
+for(const {p:b,mesh,i} of items){let q=b.start===0?1:ease((p-b.start)/.16);mesh.position.set(...b.center);mesh.rotation.set(0,0,0);mesh.scale.setScalar(1);mesh.visible=true;
+if(b.kind==='finished'){mesh.visible=p>=.94;continue}
+if(b.kind==='pixel'){let k=ease((p-.12)/.6);mesh.visible=k<.99;mesh.position.x-=2.1*(1-k);mesh.position.y+=1.2*Math.sin(k*Math.PI)+.5*(1-k);mesh.rotation.y=.35*(1-k);mesh.scale.setScalar(1-k);continue}
+if(b.kind==='tile'){mesh.visible=p<.94&&p>b.start-.08;if(!mesh.visible)continue;let r=1-q;mesh.position.x-=r*(2.1+(i%5)*.31);mesh.position.y+=r*(.8+(i%7)*.22);mesh.position.z+=r*(1.1+(i%3)*.35);mesh.rotation.z=r*.12;mesh.scale.setScalar(.24+.76*q);continue}
+mesh.visible=q>.001;if(!mesh.visible)continue;if(b.start>0){mesh.position.y+=.35*(1-q);mesh.scale.setScalar(Math.max(.001,q));}
+}
+interior.forEach(l=>l.intensity=18*ease((p-.5)/.32));renderer.render(scene,camera)}
+function resize(){let w=visual.clientWidth,h=visual.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);let s=Math.min(w/17.2,h/10.1);camera.left=-w/(2*s);camera.right=w/(2*s);camera.top=h/(2*s);camera.bottom=-h/(2*s);camera.updateProjectionMatrix();draw(p)}
+let sr=0;addEventListener('scroll',()=>{if(manual||reduce.matches||sr)return;sr=requestAnimationFrame(()=>{sr=0;let r=section.getBoundingClientRect();draw(.05+.95*clamp(-r.top/Math.max(1,section.offsetHeight-innerHeight)))})},{passive:true});
+slider.addEventListener('input',()=>{manual=true;cancelAnimationFrame(frame);draw(Number(slider.value)/100)});addEventListener('wheel',()=>{manual=false;cancelAnimationFrame(frame)},{passive:true});addEventListener('touchstart',e=>{if(e.target!==slider){manual=false;cancelAnimationFrame(frame)}},{passive:true});play.addEventListener('click',()=>{manual=true;cancelAnimationFrame(frame);if(reduce.matches){draw(1);return}let start=performance.now();function tick(now){let q=clamp((now-start)/4700);draw(q);if(q<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);engine.textContent='WebGL context lost';status.textContent='Reload to restart.'},{once:true});
+new ResizeObserver(resize).observe(visual);visual.classList.add('ready');engine.textContent='Three.js / Fluid Pavilion';status.textContent='Scroll or drag to build. Motion study only.';resize();draw(reduce.matches?1:.05);
+})();
