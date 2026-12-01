@@ -86,6 +86,7 @@ for(let j=0;j<18;j++){let x=-16.6+j*.49,top=Math.max(.12,Math.min(deck, (j-2)*.3
 for(let j=0;j<25;j++){let x=-13.2+j*.45,z=2.8+.4*(1-j/25),y=deck+.08;px(x,y,z,.40,pi++,'step');if(j%3===0)px(x,y-.46,z,.38,pi++,'step');let a=arch(Math.max(-A,x),Z);if(j%2===0)px(x,a.y,2.65,.37,pi++,'step');}
 for(let j=0;j<130;j++){let x=-17+rand()*13,y=.23+rand()*Math.max(.4,Math.min(8,(x+17)*.65)),z=3.0+rand()*2.4;px(x,y,z,.12+rand()*.25,pi++,'air');}
 for(let j=0;j<42;j++){let x=-17+rand()*10,z=3.9+rand()*3.4;px(x,.13,z,.20+rand()*.20,pi++,'step');}
+for(let j=0;j<38;j++){let x=-16.3+(j%19)*.48,z=3.45+Math.floor(j/19)*.63,y=j%3===0?.23:Math.min(deck-.28,Math.max(.23,(j%19)*.24));px(x,y,z,.20+(j%3)*.07,pi++,'air');pixel[pixel.length-1].mat='orange';}
 // Pixel bevel catches warm rim light rather than perfectly sharp CAD edges.
 const shape=new T.Shape();shape.moveTo(-.46,-.46);shape.lineTo(.46,-.46);shape.lineTo(.46,.46);shape.lineTo(-.46,.46);shape.closePath();
 const pixelGeometry=new T.ExtrudeGeometry(shape,{depth:.92,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:2,steps:1,curveSegments:1});pixelGeometry.center();pixelGeometry.computeVertexNormals();
@@ -131,7 +132,7 @@ function update(t){progress=clamp(t);slider.value=Math.round(progress*100);out.v
  for(const {mesh,pm,list,px} of sets){
   list.forEach((b,i)=>{let f=b.phase<=0?1:ease((progress-b.phase)/.12);dummy.position.copy(b.p);dummy.scale.copy(b.s).multiplyScalar(Math.max(.0001,f));dummy.quaternion.copy(b.q);if(f<1&&b.phase>0){dummy.position.x-=.38*(1-f);dummy.position.y+=.5*(1-f);}dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   });
-  px.forEach((b,j)=>{let k=ease((progress-b.phase+.015)/.095),vis=1-k;dummy.position.set(b.x+b.dx*(1-k),Math.max(.11,b.y+b.dy*(1-k)),b.z+b.dz*(1-k));dummy.rotation.set(b.kind==='air'?.16*(1-k):0,b.kind==='air'?.23*(1-k):0,0);dummy.scale.setScalar(Math.max(.0001,b.s*vis));dummy.updateMatrix();pm.setMatrixAt(j,dummy.matrix);});
+  px.forEach((b,j)=>{let k=ease((progress-b.phase+.015)/.095),vis=1-k,settle=ease((progress-.06-(j%9)*.015)/.40),air=b.kind==='air',lift=Math.sin(settle*Math.PI)*.7;dummy.position.set(b.x+(air?b.dx*(1-settle):-(1-settle)*.8)+k*1.1,Math.max(.11,b.y+(air?b.dy*(1-settle):0)+lift+k*.24),b.z+(air?b.dz*(1-settle):.7*(1-settle))-k*.75);dummy.rotation.set(air?.16*(1-settle):0,air?.23*(1-settle):0,0);dummy.scale.setScalar(Math.max(.0001,b.s*vis));dummy.updateMatrix();pm.setMatrixAt(j,dummy.matrix);});
   mesh.instanceMatrix.needsUpdate=true;pm.instanceMatrix.needsUpdate=true;
  }
  halos.forEach(({b,o})=>{o.visible=progress>b.phase+.08;o.material.opacity=.85*ease((progress-b.phase-.08)/.12)});water.material.uniforms.uTime.value=progress*8;renderer.render(scene,camera);
