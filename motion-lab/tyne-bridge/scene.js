@@ -42,7 +42,7 @@ for(let i=0;i<40;i++){let x=-14.3+(i+.5)*28.6/40,t=phase(x);add(x,deck-.18,0,.71
 }
 // Arch springings, bearings and Tyne Bridge's stone approach towers: coursed ashlar, pilasters, cornices, recessed openings.
 for(const side of [-1,1]){
- const x=side*13.5,t=side===1?.10:.81;
+ const x=side*13.5,t=side===1?.10:.74;
  add(x,.58,0,3.15,1.16,5.25,'joint',side===1?t:.66);
  for(const z of [-Z,Z]){add(side*12.65,1.04,z,1.15,1.7,1.09,'steel',t+.05);rod(V(side*12.65,1.8,z),V(side*11.4,deck-.7,z),.31,.39,'steel',t+.08)}
  for(const z of [-2.6,2.6]){
@@ -67,6 +67,18 @@ rod(V(3,.43,-7.5),V(11.88,.43,-7.5),.08,.25,'stone2',0);
 // Sculptural distant Quayside concert hall: three metallic vaulted volumes, atmospheric backdrop.
 for(let j=0;j<3;j++){let cx=9.0+j*2.0,cz=-10.8,rx=1.65,rz=1.55,ht=2.3-j*.24;for(let i=0;i<16;i++){let a=Math.PI*i/16,b=Math.PI*(i+1)/16;let p=V(cx+rx*Math.cos(a),.42+ht*Math.sin(a),cz),q=V(cx+rx*Math.cos(b),.42+ht*Math.sin(b),cz);rod(p,q,.07,.12,'edge',0);for(let k=0;k<6;k++){let z=cz-rz+k*.61,aa=V(p.x,p.y,z),bb=V(q.x,q.y,z);rod(aa,bb,.046,.052,'edge',0);if(i%2===0)rod(aa,aa.clone().add(V(0,0,.61)),.041,.041,'edge',0);}}add(cx,.45,cz,2.8,.55,2.8,'glass',0);}
 for(let j=0;j<28;j++){let x=-22+j*1.65;add(x,.29,-9.45,1.58,.35,.45,'joint',0);if(j%2===0)add(x,.78,-9.25,.095,.11,.09,'warm',0);}
+// Glazed, silver vaulted hall behind the bridge, with continuous reflective surfaces.
+for(let j=0;j<3;j++){
+ const cx=9+j*2,cz=-10.8,rx=1.65,rz=1.55,ht=2.3-j*.24;
+ const xyz=[],idx=[],N=32,M=12;
+ for(let i=0;i<=N;i++)for(let k=0;k<=M;k++){let a=Math.PI*i/N,z=cz-rz+2*rz*k/M;xyz.push(cx+rx*Math.cos(a),.42+ht*Math.sin(a)*(1-.07*Math.pow((z-cz)/rz,2)),z);}
+ for(let i=0;i<N;i++)for(let k=0;k<M;k++){let a=i*(M+1)+k,b=a+M+1;idx.push(a,b,a+1,b,b+1,a+1);}
+ const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(xyz,3));geom.setIndex(idx);geom.computeVertexNormals();
+ const m=new T.MeshStandardMaterial({color:col('#80919c'),metalness:.60,roughness:.32,side:T.DoubleSide,envMapIntensity:.9});const mesh=new T.Mesh(geom,m);mesh.receiveShadow=true;mesh.castShadow=true;scene.add(mesh);
+}
+// A more varied distant skyline: pitched rooflines, facade recesses and a slender church spire.
+for(let i=0;i<14;i++){let x=-23+i*1.7,z=-10.6,h=1.35+(i%4)*.34;add(x,h*.5,z,1.32,h,.38,'far',0);for(let k=0;k<4;k++)for(let l=0;l<3;l++)if(.30+k*.36<h-.08)add(x-.45+l*.45,.30+k*.36,z+.21,.095,.14,.035,(k+l+i)%4===0?'warm':'joint',0);rod(V(x-.71,h,z),V(x,h+.35,z),.12,.75,'joint',0);rod(V(x,h+.35,z),V(x+.71,h,z),.12,.75,'joint',0);}
+add(-4.2,1.5,-13.4,.55,3.0,.55,'far',0);const spire=new T.Mesh(new T.ConeGeometry(.32,1.75,4),new T.MeshStandardMaterial({color:col('#75685e'),roughness:.8}));spire.position.set(-4.2,3.88,-13.4);scene.add(spire);
 // Authored pixel construction path: base grid, rising stairs, deck and arch.
 function px(x,y,z,sz,i,kind){const t=clamp((x+16)/15),p=.70+.20*(1-t)+(i%7)*.003;pixel.push({x,y,z,s:sz,mat:i%5<2?'orange':i%5===2?'steel':'ivory',phase:p,dx:kind==='air'?-.8-rand()*2.0:0,dy:kind==='air'?.45+rand()*1.5:0,dz:kind==='air'?.6+rand()*1.4:0,kind});}
 let pi=0;
@@ -117,7 +129,7 @@ for(const z of [-2.6,2.6]){const l=new T.PointLight(0xff9b43,11,5,2);l.position.
 const initial=.64,PLAY_MS=15000;let progress=initial,manual=false,raf=0;
 function update(t){progress=clamp(t);slider.value=Math.round(progress*100);out.value=String(Math.round(progress*100)).padStart(2,'0')+'%';
  for(const {mesh,pm,list,px} of sets){
-  list.forEach((b,i)=>{let f=b.phase<=0?1:ease((progress-b.phase)/.15);dummy.position.copy(b.p);dummy.scale.copy(b.s).multiplyScalar(Math.max(.0001,f));dummy.quaternion.copy(b.q);if(f<1&&b.phase>0){dummy.position.x-=.38*(1-f);dummy.position.y+=.5*(1-f);}dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+  list.forEach((b,i)=>{let f=b.phase<=0?1:ease((progress-b.phase)/.12);dummy.position.copy(b.p);dummy.scale.copy(b.s).multiplyScalar(Math.max(.0001,f));dummy.quaternion.copy(b.q);if(f<1&&b.phase>0){dummy.position.x-=.38*(1-f);dummy.position.y+=.5*(1-f);}dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   });
   px.forEach((b,j)=>{let k=ease((progress-b.phase+.015)/.095),vis=1-k;dummy.position.set(b.x+b.dx*(1-k),Math.max(.11,b.y+b.dy*(1-k)),b.z+b.dz*(1-k));dummy.rotation.set(b.kind==='air'?.16*(1-k):0,b.kind==='air'?.23*(1-k):0,0);dummy.scale.setScalar(Math.max(.0001,b.s*vis));dummy.updateMatrix();pm.setMatrixAt(j,dummy.matrix);});
   mesh.instanceMatrix.needsUpdate=true;pm.instanceMatrix.needsUpdate=true;
@@ -130,5 +142,5 @@ let scrollRaf=0;addEventListener('scroll',()=>{if(manual||reduced.matches||scrol
 slider.addEventListener('input',()=>{manual=true;cancelAnimationFrame(raf);update(Number(slider.value)/100);});addEventListener('wheel',()=>{manual=false;cancelAnimationFrame(raf)},{passive:true});addEventListener('touchstart',e=>{if(e.target!==slider){manual=false;cancelAnimationFrame(raf)}},{passive:true});
 document.querySelector('#play').addEventListener('click',()=>{manual=true;cancelAnimationFrame(raf);if(reduced.matches){update(1);return}const start=performance.now();function tick(now){let p=clamp((now-start)/PLAY_MS);update(p);if(p<1)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);mode.textContent='WebGL context lost';fail.textContent='Reload to restore the bridge.'},{once:true});
-new ResizeObserver(resize).observe(hero);resize();update(reduced.matches?1:initial);mode.textContent='Live Three.js · Tyne Bridge V3';window.__bridgeStudy={parts:parts.length,pixels:pixel.length,orangePixels:pixel.filter(p=>p.mat==='orange').length,playMs:PLAY_MS,setProgress:update};
+new ResizeObserver(resize).observe(hero);resize();update(reduced.matches?1:initial);mode.textContent='Live Three.js · Tyne Bridge V3';window.__bridgeStudy={parts:parts.length,pixels:pixel.length,orangePixels:pixel.filter(p=>p.mat==='orange').length,playMs:PLAY_MS,setProgress:update,diagnostics:()=>({progress,unfinished:parts.filter(b=>b.phase>0&&progress-b.phase<.12-1e-8).length,visiblePixels:pixel.filter(b=>ease((progress-b.phase+.015)/.095)<.97).length,visibleOrange:pixel.filter(b=>b.mat==='orange'&&ease((progress-b.phase+.015)/.095)<.97).length})};
 })();
