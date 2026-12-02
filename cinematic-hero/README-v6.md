@@ -1,0 +1,5 @@
+# V6 hillside lock
+
+Use the same four V5 media files documented in README-v5.md; no re-encoding or additional media assets are required. V6 hero.js overlays the existing disintegrated poster through a feathered SVG mask in video coordinates. The mask follows the video object position across desktop/mobile and opens over the right support at source frames 128–134, so the steel and debris can appear in front of the hillside. It follows decoded frame callbacks and seek events and hides on static fallback. The source video and timing curve are unchanged.
+
+Validation: Chromium inline-media tests at 1648x864 and 390x844 passed eight scroll positions each (including reverse seek), with no JS errors. Four sampled hillside patches at start and halfway in desktop screenshots were pixel-identical. The support overlap remains video-driven during the final assembly, so subtle variation there is possible. Hosted HTTP, Safari and every individual frame were not tested. The ZIP includes all existing media; GitHub holds the code and documentation only. No production deployment has been made.
