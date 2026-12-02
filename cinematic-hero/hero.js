@@ -1,0 +1,36 @@
+/* Pixuild cinematic hero — dependency-free, reversible scroll video. */
+(() => {
+  const base = new URL('.', document.currentScript.src);
+  const asset = name => new URL('media/'+name, base).href;
+  const clamp = v => Math.max(0,Math.min(1,v));
+  const icon = '<svg viewBox="0 0 100 45" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 35H96M11 35Q50 -25 89 35M15 35Q50 -14 85 35"/><path d="M26 35V17M38 35V8M50 35V5M62 35V8M74 35V17"/></g><path fill="currentColor" d="M3 32h9v9H3zM88 32h9v9h-9z"/></svg>';
+  if(customElements.get('pixuild-cinematic-hero'))return;
+  class PixuildHero extends HTMLElement {
+    connectedCallback(){
+      if(this._active)return;this._active=true;
+      this.innerHTML=`<section class="px-film-stage" aria-labelledby="px-film-heading"><div class="px-film-art" aria-hidden="true"><img class="px-film-poster" src="${asset('tyne-start.webp')}" alt="" fetchpriority="high" decoding="async"><video muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video></div><div class="px-film-veil" aria-hidden="true"></div><div class="px-film-copy"><p class="px-film-kicker">A creative studio from Newcastle</p><h1 id="px-film-heading">From pixels to<br><span>built</span> experiences.</h1><p class="px-film-description">Branding, websites, and content,<br>built from the ground up.</p><div class="px-film-actions"><button class="px-film-play" type="button">Watch the build <span aria-hidden="true">↗</span></button></div><div class="px-film-local">${icon}<span>Inspired by Newcastle<br>and the Tyne Bridge</span></div></div><div class="px-film-controls"><div class="px-film-scroll"><span class="px-film-mouse" aria-hidden="true"></span><span>Scroll to build</span><span class="px-film-track" aria-hidden="true"><i></i></span></div><div class="px-film-end"><output aria-label="Construction stage">01 / 04</output><button type="button" class="px-film-skip">Skip <span aria-hidden="true">↓</span></button></div></div></section>`;
+      const stage=this.querySelector('.px-film-stage'),v=this.querySelector('video'),poster=this.querySelector('img'),bar=this.querySelector('.px-film-track i'),out=this.querySelector('output'),play=this.querySelector('.px-film-play'),skip=this.querySelector('.px-film-skip');
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)');const saveData=!!navigator.connection?.saveData;
+      let raf=0,auto=0,desired=0,loaded=false,failed=false,lastSeek=-1,progress=0;
+      const range=()=>Math.max(1,this.offsetHeight-stage.offsetHeight);
+      const top=()=>scrollY+this.getBoundingClientRect().top;
+      const cancel=()=>{cancelAnimationFrame(auto);auto=0;};
+      const fallback=()=>{v.classList.remove('px-film-ready');poster.src=asset('tyne-end.webp');};
+      const seek=()=>{if(!loaded||failed||reduced.matches||saveData||v.seeking)return;const t=Math.min(Math.max(0,v.duration-0.045),desired*v.duration);if(Math.abs(t-v.currentTime)<0.025&&lastSeek>=0)return;lastSeek=t;try{v.currentTime=t;}catch{failed=true;fallback();}};
+      const update=()=>{raf=0;progress=reduced.matches||saveData?1:clamp(-this.getBoundingClientRect().top/range());desired=progress;bar.style.transform='scaleX('+progress+')';out.value=String(Math.min(4,Math.floor(progress*4)+1)).padStart(2,'0')+' / 04';this.dataset.progress=progress.toFixed(4);seek();};
+      const schedule=()=>{if(!raf)raf=requestAnimationFrame(update);};
+      const ready=()=>{if(!Number.isFinite(v.duration)||v.duration<=0)return;loaded=true;seek();};
+      const reveal=()=>{if(v.readyState>=2&&!reduced.matches&&!saveData&&!failed)v.classList.add('px-film-ready');seek();};
+      const error=()=>{failed=true;fallback();};
+      const load=()=>{if(reduced.matches||saveData){fallback();return;}poster.src=asset('tyne-start.webp');if(!v.src){v.preload='auto';v.src=asset('tyne-build.mp4');v.load();}else reveal();};
+      const motion=()=>{cancel();this.classList.toggle('px-film-static',reduced.matches||saveData);if(reduced.matches||saveData)fallback();else load();schedule();};
+      const jump=()=>{cancel();window.scrollTo({top:top()+this.offsetHeight,behavior:reduced.matches?'instant':'smooth'});};
+      const watch=()=>{cancel();if(reduced.matches||saveData||failed){jump();return;}const from=top(),dist=range(),start=performance.now();window.scrollTo({top:from,behavior:'instant'});const tick=now=>{const t=clamp((now-start)/5600);window.scrollTo({top:from+dist*t,behavior:'instant'});if(t<1)auto=requestAnimationFrame(tick);else auto=0;};auto=requestAnimationFrame(tick);};
+      v.addEventListener('loadedmetadata',ready);v.addEventListener('loadeddata',reveal);v.addEventListener('seeked',reveal);v.addEventListener('error',error);play.addEventListener('click',watch);skip.addEventListener('click',jump);window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('wheel',cancel,{passive:true});window.addEventListener('touchstart',cancel,{passive:true});window.addEventListener('keydown',cancel);reduced.addEventListener('change',motion);
+      const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){load();observer.disconnect();}},{rootMargin:'250px'});observer.observe(this);this.classList.toggle('px-film-static',reduced.matches||saveData);if(reduced.matches||saveData)fallback();schedule();
+      this._cleanup=()=>{observer.disconnect();cancel();cancelAnimationFrame(raf);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('wheel',cancel);window.removeEventListener('touchstart',cancel);window.removeEventListener('keydown',cancel);reduced.removeEventListener('change',motion);v.removeAttribute('src');v.load();this._active=false;};
+    }
+    disconnectedCallback(){this._cleanup?.();}
+  }
+  customElements.define('pixuild-cinematic-hero',PixuildHero);
+})();

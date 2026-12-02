@@ -1,0 +1,2 @@
+# Pixuild cinematic hero
+Standalone hero review using reversed approved Higgsfield footage, no Three.js. Open index.html using a static local server. The Hostinger patch is separate and based on the recovered July 22 React bundle. Do not replace live site before review. All copy and controls are HTML; scroll seeks video; reduced motion uses a still. Local Chromium Playwright tested four viewport sizes using inline fixtures because file and HTTP navigation was blocked by the local browser policy. Real Hostinger routing, backend and Safari not tested.
