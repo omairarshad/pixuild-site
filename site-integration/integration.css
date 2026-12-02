@@ -1,0 +1,4 @@
+/* Only the replaced homepage hero is hidden. Original site sections retain their CSS. */
+#root main[data-px-cinematic-main] { overflow: visible !important; }
+#root [data-px-original-hero] { display: none !important; }
+#root pixuild-cinematic-hero { width: 100%; max-width: none; }
