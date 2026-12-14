@@ -1,0 +1,7 @@
+/* The iframe uses the available content width: responsive child CSS chooses the device layout. */
+.px-live-stage{position:relative;width:100%;min-width:0;min-height: min(80svh, 900px);}
+.px-live-viewport{width:100%;height:min(80svh,900px);overflow:hidden;border-radius:12px;background:#fff}
+.px-live-viewport iframe{display:block;width:100%;height:100%;border:0;}
+.px-live-stage.px-live-linked .px-live-viewport{position:sticky;top:0;}
+.px-live-status{font-size:.875rem;margin:0 0 .5rem}
+@media(prefers-reduced-motion:reduce){.px-live-stage{scroll-behavior:auto}}

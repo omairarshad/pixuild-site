@@ -1,0 +1,36 @@
+{
+  "title": "MyHijama",
+  "slug": "myhijama",
+  "path": "/work/myhijama",
+  "category": "Website design & development",
+  "year": 2026,
+  "sector": "Health & wellbeing",
+  "summary": "A modern website for a Newcastle hijama practice, designed to make treatment information, pricing and enquiries clear and accessible.",
+  "description": "An immersive, responsive website combining interactive 3D treatment exploration, a media gallery, clear service information and an enquiry journey. A content management dashboard allows the practice to update its website independently.",
+  "services": [
+    "Website design",
+    "Web development",
+    "Interactive 3D experience",
+    "Content management",
+    "Booking and enquiry experience"
+  ],
+  "featured": true,
+  "published": false,
+  "livePreview": {
+    "url": "https://myhijama.co.uk/",
+    "enabled": false,
+    "autoLoad": true,
+    "device": "auto",
+    "layout": "full-length",
+    "channel": "pixuild-preview-v18",
+    "allowedOrigins": [
+      "https://myhijama.co.uk",
+      "https://www.myhijama.co.uk"
+    ]
+  },
+  "cover": {
+    "url": "https://myhijama.co.uk/assets/39e0dc6b5c1a6e63.jpg",
+    "alt": "MyHijama website project",
+    "verifyAfterLaunch": true
+  }
+}
