@@ -1,0 +1,3 @@
+Pixuild V17 — automatic Wang Studio preview
+Extract into public_html and overwrite matching files. Keep config.js, .htaccess and existing uploads. Includes complete V16 assets and existing enquiry handler.
+The live Wang Studio iframe mounts immediately when its published project is opened, not on initial homepage load. No Load website button. Desktop/tablet/mobile width controls, Reload, and Open website remain. Existing project records are unchanged; no need to recreate the draft. The production website must permit embedding; inbox delivery and live embedding are not verified by this package.

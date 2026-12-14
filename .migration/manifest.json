@@ -1,0 +1,278 @@
+{
+  "baseline/V14-UPDATE-README.txt": {
+    "sha": "db3ac3340e0451ef5a3d492177ecd006a9ab5e59",
+    "bytes": 2682
+  },
+  "baseline/V15-UPDATE-README.txt": {
+    "sha": "b6cccaaee3fdbed92fac7663232a4037c2d85a70",
+    "bytes": 526
+  },
+  "baseline/V16-UPDATE-README.txt": {
+    "sha": "074bc6a5f81364892358505054abbd31e62c554e",
+    "bytes": 1035
+  },
+  "baseline/V17-UPDATE-README.txt": {
+    "sha": "ac965cbffddeedbce73909b156d706ebff1f3067",
+    "bytes": 603
+  },
+  "baseline/V18-UPDATE-README.txt": {
+    "sha": "d3fd54d76ef425c0cfcf99948b74ceda79fc0fb8",
+    "bytes": 2209
+  },
+  "baseline/V19-UPDATE-README.txt": {
+    "sha": "23c192052db6cd24daaaf57468d7b9e6840d2f98",
+    "bytes": 393
+  },
+  "baseline/assets/index-C7homeSafeEmergency.js": {
+    "sha": "7e2e0d51b909deddb776f30069f01ae1df847528",
+    "bytes": 157885
+  },
+  "baseline/assets/index-DTiMbhFR.css": {
+    "sha": "6d7b7f69663ff1f16e2939a1af7125b9df8eb879",
+    "bytes": 36133
+  },
+  "baseline/assets/index-pixuild-v10.js": {
+    "sha": "41dfafd24ff4e036d61d27437feacaaa462be5d6",
+    "bytes": 165062
+  },
+  "baseline/assets/index-pixuild-v11.js": {
+    "sha": "94b109f879c2eedd7bd7c0ac9f505746a68e3efb",
+    "bytes": 165430
+  },
+  "baseline/assets/index-pixuild-v12.js": {
+    "sha": "66eb5bb47e89889a31069e2d258948561980ab36",
+    "bytes": 165374
+  },
+  "baseline/assets/index-pixuild-v13-recovery.js": {
+    "sha": "66eb5bb47e89889a31069e2d258948561980ab36",
+    "bytes": 165374
+  },
+  "baseline/assets/index-pixuild-v14.js": {
+    "sha": "834d058af24e4403cf6df58238b7c7467b300b74",
+    "bytes": 171866
+  },
+  "baseline/assets/index-pixuild-v15.js": {
+    "sha": "163b37453560685d8386f6600c52ab850d96f7da",
+    "bytes": 172690
+  },
+  "baseline/assets/index-pixuild-v16.js": {
+    "sha": "26c3835d5102db00c8ebe45fa42cac2ac3c4b53b",
+    "bytes": 176510
+  },
+  "baseline/assets/index-pixuild-v17.js": {
+    "sha": "982d06d5dfcc23b023aaeaba0eb2d07cb23f836d",
+    "bytes": 176014
+  },
+  "baseline/assets/index-pixuild-v18.js": {
+    "sha": "d805cd8c1c5f754cc9e993f3963f89ffb82b421a",
+    "bytes": 178006
+  },
+  "baseline/assets/index-pixuild-v19.js": {
+    "sha": "b459db5071afde35b26a1d6bac112af4331201b1",
+    "bytes": 177053
+  },
+  "baseline/assets/index-pixuild-v7.css": {
+    "sha": "1c66d1bae3a4d9a3e0d0c56578f0fbe365c03c53",
+    "bytes": 36175
+  },
+  "baseline/assets/index-pixuild-v9.js": {
+    "sha": "bd8ed984383c16f94af09957eba2fa78856f3979",
+    "bytes": 163681
+  },
+  "baseline/assets/motion-DmON7mEJ.js": {
+    "sha": "2b86dc39b0d4baff5e3e4980eecbd1a9531057ff",
+    "bytes": 122313
+  },
+  "baseline/assets/pixuild-v7/form-motion-v13-recovery.js": {
+    "sha": "bd4f78f495989121e6061e56da543c4c108c9a47",
+    "bytes": 749
+  },
+  "baseline/assets/pixuild-v7/form-motion-v13.js": {
+    "sha": "bd4f78f495989121e6061e56da543c4c108c9a47",
+    "bytes": 749
+  },
+  "baseline/assets/pixuild-v7/hero-v10.js": {
+    "sha": "02b82193e84a6f2b8b82ed079714150c7e65c375",
+    "bytes": 9204
+  },
+  "baseline/assets/pixuild-v7/hero-v14.js": {
+    "sha": "3779e49fea78cd1f88d4d26c861c24d7f1b41a17",
+    "bytes": 9204
+  },
+  "baseline/assets/pixuild-v7/hero.css": {
+    "sha": "6aea5bc5132ad93d1057a847b3f4a81f4e1723f0",
+    "bytes": 5981
+  },
+  "baseline/assets/pixuild-v7/hero.js": {
+    "sha": "886e8029b57f33495c205f1678c1aa724f24175b",
+    "bytes": 9455
+  },
+  "baseline/assets/pixuild-v7/home.css": {
+    "sha": "99e15dab7f3d99fb898715fc8d197e80fe14c739",
+    "bytes": 7821
+  },
+  "baseline/assets/pixuild-v7/media/tyne-build-v5-mobile.mp4": {
+    "sha": "6ce5ae58c987b951efbe75859317c270cc3f3701",
+    "bytes": 2692562
+  },
+  "baseline/assets/pixuild-v7/media/tyne-build-v5.mp4": {
+    "sha": "02028ae36461af49edd2adc742515bf0307fac36",
+    "bytes": 6403827
+  },
+  "baseline/assets/pixuild-v7/media/tyne-end-v5.webp": {
+    "sha": "ba6dc295ed035bae796090aeb1b0f13f0efc8c3d",
+    "bytes": 490442
+  },
+  "baseline/assets/pixuild-v7/media/tyne-start-v5.webp": {
+    "sha": "c7e60ae8ea959c1e90fda0122c0bc25ff85aebb3",
+    "bytes": 440430
+  },
+  "baseline/assets/pixuild-v7/refinements-v10.css": {
+    "sha": "0703828e1f8a8221e97c309d7dd3992e9436c1ba",
+    "bytes": 4439
+  },
+  "baseline/assets/pixuild-v7/refinements-v11.css": {
+    "sha": "f84ec73dce5b9d52289fe7d24cf50c529159c290",
+    "bytes": 2230
+  },
+  "baseline/assets/pixuild-v7/refinements-v12-recovery.css": {
+    "sha": "f17a56dddce523045591749f2335f98c2dc11c6a",
+    "bytes": 2392
+  },
+  "baseline/assets/pixuild-v7/refinements-v12.css": {
+    "sha": "f17a56dddce523045591749f2335f98c2dc11c6a",
+    "bytes": 2392
+  },
+  "baseline/assets/pixuild-v7/refinements-v13-recovery.css": {
+    "sha": "52fefaef19eb910353a02913266b65a3b42a1fbd",
+    "bytes": 3719
+  },
+  "baseline/assets/pixuild-v7/refinements-v13.css": {
+    "sha": "52fefaef19eb910353a02913266b65a3b42a1fbd",
+    "bytes": 3719
+  },
+  "baseline/assets/pixuild-v7/refinements-v14.css": {
+    "sha": "7d8ddfdb072037cb3b699a9220c0b0a8c266e6b0",
+    "bytes": 2938
+  },
+  "baseline/assets/pixuild-v7/refinements-v15.css": {
+    "sha": "b8620cb9806c8b90ff6dc54390b68faef757c466",
+    "bytes": 895
+  },
+  "baseline/assets/pixuild-v7/refinements-v16.css": {
+    "sha": "0e56963617c8f8bf517eb41ddbf5319c26c21314",
+    "bytes": 2374
+  },
+  "baseline/assets/pixuild-v7/refinements-v18.css": {
+    "sha": "4d5a9c18aef986503e8097f9f89d58684a859626",
+    "bytes": 3824
+  },
+  "baseline/assets/pixuild-v7/refinements-v19.css": {
+    "sha": "89bbbb60b1ed14605f122dab2b53ec4fae2460c1",
+    "bytes": 370
+  },
+  "baseline/assets/pixuild-v7/refinements-v8.css": {
+    "sha": "31a856a14d06eaf81977b829f123702a1bfab4f6",
+    "bytes": 3581
+  },
+  "baseline/assets/pixuild-v7/refinements-v9.css": {
+    "sha": "436dccafedd1b9aed2d7b91757c8f6175fef9361",
+    "bytes": 7307
+  },
+  "baseline/assets/react-Bs-AIbVQ.js": {
+    "sha": "9f2dcc134a95a7a0cde000a5549f3efe597780b5",
+    "bytes": 179004
+  },
+  "baseline/assets/supabase-VNYMgKPL.js": {
+    "sha": "bc8d8a39f5c2cb03e5297e789f55083fc89fcd04",
+    "bytes": 211910
+  },
+  "baseline/favicon.svg": {
+    "sha": "e779678d0e06074f4f78f21af2fc6ab3666ae269",
+    "bytes": 451
+  },
+  "baseline/images/pixuild-applications.webp": {
+    "sha": "45e80559559ce6f67f3efa7ff5a5412ca9117b5f",
+    "bytes": 34518
+  },
+  "baseline/images/pixuild-brand-system.webp": {
+    "sha": "ce16329d1967bbdcfe4b3fdc4af4f22a14b8449d",
+    "bytes": 118050
+  },
+  "baseline/images/pixuild-design-details.svg": {
+    "sha": "aca635f6256107326b05f4810f4c1c8ac20556aa",
+    "bytes": 2042
+  },
+  "baseline/images/pixuild-service-brand.webp": {
+    "sha": "23cd879ad80a30741a5af16092b6a266b6917cf9",
+    "bytes": 55874
+  },
+  "baseline/images/pixuild-service-campaigns.webp": {
+    "sha": "4663143b49104e27bd3664479d4692b9c4165dd6",
+    "bytes": 61506
+  },
+  "baseline/images/pixuild-service-digital.webp": {
+    "sha": "59999586b0d9935f6647f78b23050dfeb9135518",
+    "bytes": 35762
+  },
+  "baseline/images/pixuild-service-ncm-direction.webp": {
+    "sha": "0877d78552bf0dfa137316e9d39ef0b561f83a03",
+    "bytes": 65940
+  },
+  "baseline/images/pixuild-service-ncm-print.webp": {
+    "sha": "09997c2eda42b96344f61b92ba7093c8c962ca4e",
+    "bytes": 192334
+  },
+  "baseline/images/pixuild-service-ongoing.webp": {
+    "sha": "a4c9250ff00f00afcbf155b23117131d258950de",
+    "bytes": 84584
+  },
+  "baseline/images/pixuild-service-oxagon.webp": {
+    "sha": "26304b5240c9c42e831caa952bdc143e5f629fcd",
+    "bytes": 271826
+  },
+  "baseline/images/pixuild-service-print.webp": {
+    "sha": "444ef032f79166ebbce0780cbfe528d28000f275",
+    "bytes": 48206
+  },
+  "baseline/images/pixuild-studio-workspace.svg": {
+    "sha": "9db65c19b44d59c76710b11463ecbcd920289fa1",
+    "bytes": 4308
+  },
+  "baseline/index.html": {
+    "sha": "83ecb25a3f1a71d00e665010e1ceebcf1660ba06",
+    "bytes": 2092
+  },
+  "baseline/og-image.jpg": {
+    "sha": "6dc6de16971e0f5fa3ee0dae01073533a6451917",
+    "bytes": 83778
+  },
+  "baseline/robots.txt": {
+    "sha": "f0e4b7f95e37cc48b367c5a2c6f99dce51c08266",
+    "bytes": 114
+  },
+  "baseline/send-enquiry.php": {
+    "sha": "292cbc3da050df581953d511d5f252868dceb9d3",
+    "bytes": 4228
+  },
+  "baseline/site.webmanifest": {
+    "sha": "c5b495bb70a867b9a2efc3f4a3964f3d86015126",
+    "bytes": 270
+  },
+  "baseline/sitemap.xml": {
+    "sha": "040f31c960732d87158edb8033913045712c0b37",
+    "bytes": 159
+  },
+  "v20/V20-UPDATE-README.txt": {
+    "sha": "4919c60df202ef6c75ddae7166a263a1c6f3ed1d",
+    "bytes": 516
+  },
+  "v20/assets/index-pixuild-v20.js": {
+    "sha": "629b8b77cd63469911561a0a733e4c52ded37a72",
+    "bytes": 178725
+  },
+  "v20/index.html": {
+    "sha": "2b425d01b0839bb9ab8cf43d45122827b8e6827c",
+    "bytes": 2092
+  }
+}

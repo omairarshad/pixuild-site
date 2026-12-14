@@ -1,0 +1,51 @@
+name: Verify and import Pixuild V19 and V20
+on:
+  push:
+    branches: [migration/v19-transfer]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify exact archive contents and build release commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/pixuild-import"
+          mkdir -p "$dest"
+          cp -a baseline v20 "$dest/"
+          cp .migration/manifest.json "$dest/manifest.json"
+          cat .migration/desktop.part-{0,1,2,3} > "$dest/baseline/assets/pixuild-v7/media/tyne-build-v5.mp4"
+          python3 - "$dest" <<'PY'
+          import pathlib, json, hashlib, sys
+          root=pathlib.Path(sys.argv[1])
+          manifest=json.loads((root/'manifest.json').read_text())
+          actual={str(p.relative_to(root)) for folder in ('baseline','v20') for p in (root/folder).rglob('*') if p.is_file()}
+          assert actual==set(manifest), (actual-set(manifest),set(manifest)-actual)
+          for name,meta in manifest.items():
+              data=(root/name).read_bytes()
+              sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              assert len(data)==meta['bytes'] and sha==meta['sha'], name
+          print('Verified all 66 V19 files and all 3 V20 changes byte-for-byte.')
+          PY
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "c4911fef867ec18ffe3226af49209d4fddfa6bc7"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --detach "c4911fef867ec18ffe3226af49209d4fddfa6bc7"
+          cp -a "$dest/baseline/." .
+          git add --all
+          git commit -m "Import verified Pixuild V19 production baseline"
+          baseline_sha="$(git rev-parse HEAD)"
+          cp -a "$dest/v20/." .
+          git add --all
+          git commit -m "Add MyHijama portfolio integration (V20)"
+          v20_sha="$(git rev-parse HEAD)"
+          git push --atomic origin "$baseline_sha:refs/heads/migration/v19-verified" "$v20_sha:refs/heads/portfolio/myhijama-v20"
+          echo "Verified baseline: $baseline_sha"
+          echo "Verified V20: $v20_sha"

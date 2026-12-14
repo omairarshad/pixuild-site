@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">PIXUILD studio workspace illustration</title>
+  <desc id="desc">A warm editorial illustration of a graphic design studio with a desk, monitor, brand boards, printed samples and orange details.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f7f3eb"/><stop offset="1" stop-color="#e8e1d6"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".82"/><stop offset="1" stop-color="#d7d0c5" stop-opacity=".25"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#111111" flood-opacity=".14"/></filter>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#cfc7bb" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#wall)"/>
+  <rect x="0" y="0" width="490" height="1000" fill="#efe8dd"/>
+  <rect x="1110" y="0" width="490" height="1000" fill="#f9f6f0"/>
+  <rect x="1110" y="0" width="490" height="1000" fill="url(#grid)" opacity=".4"/>
+  <path d="M0 820H1600" stroke="#c9c1b5" stroke-width="3"/>
+  <rect x="124" y="95" width="268" height="342" fill="#fdfaf5" stroke="#171717" stroke-width="3"/>
+  <path d="M180 161h155v91H180z" fill="#171717"/>
+  <path d="M206 184h68c45 0 72 23 72 63 0 41-27 66-72 66h-25v47h-43V184zm43 37v56h26c18 0 28-10 28-28s-10-28-28-28z" fill="#f7f3eb"/>
+  <rect x="206" y="328" width="29" height="29" fill="#ff5a1f"/>
+  <rect x="610" y="145" width="410" height="230" rx="4" fill="#171717" filter="url(#shadow)"/>
+  <rect x="638" y="173" width="354" height="174" fill="#f6f1e8"/>
+  <rect x="670" y="204" width="125" height="111" fill="url(#grid)"/>
+  <rect x="739" y="246" width="25" height="25" fill="#ff5a1f"/>
+  <rect x="826" y="205" width="130" height="16" fill="#171717"/>
+  <rect x="826" y="238" width="98" height="9" fill="#938b80"/>
+  <rect x="826" y="265" width="130" height="9" fill="#c9c1b5"/>
+  <rect x="826" y="292" width="82" height="9" fill="#ff5a1f"/>
+  <path d="M815 375v82" stroke="#171717" stroke-width="15"/>
+  <path d="M730 457h170" stroke="#171717" stroke-width="15"/>
+  <rect x="463" y="478" width="705" height="48" rx="5" fill="#171717" filter="url(#shadow)"/>
+  <rect x="505" y="526" width="32" height="336" fill="#171717"/>
+  <rect x="1094" y="526" width="32" height="336" fill="#171717"/>
+  <g transform="translate(547 568) rotate(-4)" filter="url(#shadow)">
+    <rect width="220" height="145" fill="#fffdf8"/>
+    <rect x="22" y="24" width="85" height="12" fill="#171717"/>
+    <rect x="22" y="52" width="142" height="6" fill="#c4bbb0"/>
+    <rect x="22" y="73" width="115" height="6" fill="#c4bbb0"/>
+    <rect x="174" y="103" width="24" height="24" fill="#ff5a1f"/>
+  </g>
+  <g transform="translate(795 560) rotate(3)" filter="url(#shadow)">
+    <rect width="250" height="165" fill="#202020"/>
+    <rect x="26" y="29" width="112" height="13" fill="#f8f4eb"/>
+    <rect x="26" y="61" width="154" height="7" fill="#716c65"/>
+    <rect x="26" y="89" width="116" height="7" fill="#716c65"/>
+    <rect x="201" y="116" width="24" height="24" fill="#ff5a1f"/>
+  </g>
+  <rect x="1185" y="154" width="255" height="190" fill="#fffdf8" stroke="#cec5b9" stroke-width="2" transform="rotate(3 1312 249)"/>
+  <rect x="1212" y="181" width="196" height="108" fill="url(#glass)"/>
+  <path d="M1234 259l42-49 40 30 38-41 37 61z" fill="#171717" opacity=".82"/>
+  <rect x="1222" y="302" width="96" height="7" fill="#ff5a1f"/>
+  <g transform="translate(1270 600)">
+    <path d="M71 230c-5-78 8-153 39-222" fill="none" stroke="#31352c" stroke-width="9"/>
+    <path d="M109 66c-64 6-87-32-89-76 50-9 88 14 89 76zM105 105c62-4 86-39 87-81-48-9-85 14-87 81zM85 145c-56 8-78-23-82-59 43-9 77 10 82 59z" fill="#68705d"/>
+    <path d="M23 220h132l-17 105H42z" fill="#d9d0c2"/>
+    <path d="M35 220h107" stroke="#171717" stroke-width="5"/>
+  </g>
+  <rect x="70" y="865" width="525" height="18" fill="#ff5a1f"/>
+  <text x="70" y="929" font-family="Arial, sans-serif" font-size="28" letter-spacing="8" fill="#171717">BUILDING BRANDS, PIXEL BY PIXEL</text>
+</svg>

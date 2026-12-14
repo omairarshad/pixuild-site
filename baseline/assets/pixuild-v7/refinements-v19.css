@@ -1,0 +1,6 @@
+/* V19: process first, optional strategy after; remove empty heading gaps. */
+.px10-process-inner .px18-consultation{margin:clamp(32px,4vw,54px) 0 0}
+.px18-consultation h3{margin-top:0}
+.px10-process-heading{margin-bottom:clamp(24px,3vw,36px)}
+.px9-services .px9-head h2,.px-v7-contact-title h2,.px9-work-fallback h2{margin-top:0}
+.px18-preview-heading h2{margin-top:0}

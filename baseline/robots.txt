@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /send-enquiry.php
+
+Sitemap: https://www.pixuild.com/sitemap.xml
