@@ -1,0 +1,33 @@
+/* V23: existing layout and scrolling retained. Unslop by Damir Sokolovsky, CC BY 4.0. */
+:root{--px23-purple:#472080;--px23-paper:#f5f3f6;--px23-ink:#1b1720}
+::selection{background:#472080;color:#fff}::-moz-selection{background:#472080;color:#fff}
+pixuild-cinematic-hero .px-film-art{filter:grayscale(.82)}
+pixuild-cinematic-hero .px-film-kicker{font-family:Inter,sans-serif;letter-spacing:.015em;text-transform:none;font-size:13px}
+.px-film-primary:hover,.px-film-play{background:#472080;color:#fff}
+.px-film-play:hover{background:#1b1720;color:#fff}
+.px9-marquee-toggle{color:white}
+.px-v7-home .px9-label,.px-v7-home .px9-number,.px-v7-home .px-v7-kicker,.px-v7-home .px-v7-step,.px-v7-home .font-mono:not(.px-v7-marquee-set),.px-v7-contact .font-mono{font-family:Inter,sans-serif;text-transform:none;letter-spacing:.025em}
+.px9-enquiry{box-shadow:none;border:1px solid #d5cfdb}
+.px9-enquiry::before,.px9-enquiry::after,.px9-enquiry button[type=submit]::before,.px9-enquiry button[type=submit]::after{display:none!important;animation:none!important}
+.px9-enquiry button[type=submit]{background:#472080;color:#fff}
+.px9-enquiry button[type=submit]:hover{background:#1b1720;color:#fff}
+.px9-enquiry input:focus,.px9-enquiry textarea:focus{box-shadow:none}
+.px9-service-option[aria-pressed=true]{box-shadow:inset 3px 0 #472080}
+.px10-work-heading .font-mono{font-family:Inter,sans-serif;text-transform:none;letter-spacing:.025em}
+.px23-founder,.px23-lottery{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(32px,7vw,100px);align-items:center;padding:clamp(56px,7vw,104px) clamp(20px,5vw,76px);max-width:90rem;margin:auto;border-top:1px solid #d5cfdb}
+.px23-founder:has(figure[hidden]){grid-template-columns:1fr}
+.px23-portrait{margin:0;max-width:440px}.px23-portrait[hidden]{display:none}
+.px23-portrait img{width:100%;height:auto;display:block}
+.px23-portrait figcaption{font:13px/1.5 Inter,sans-serif;margin-top:12px;color:#615a68}
+.px23-founder h2,.px23-lottery h2{font-family:Space Grotesk,sans-serif;font-weight:600;line-height:1;letter-spacing:-.045em;margin:12px 0 24px;font-size:clamp(44px,6vw,88px);max-width:14ch}
+.px23-founder-copy p:not(.px23-label),.px23-lottery-copy p:not(.px23-label){font-size:clamp(16px,1.35vw,20px);line-height:1.65;max-width:47ch;margin:0 0 16px}
+.px23-label{font:14px/1.5 Inter,sans-serif;color:#472080}
+.px23-founder a,.px23-lottery a{display:inline-block;text-decoration:underline;text-underline-offset:5px;margin-top:12px}
+.px23-lottery{background:#472080;color:white;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);max-width:none;padding-inline:max(clamp(20px,5vw,76px),calc((100vw - 80rem)/2));border-top:0}
+.px23-lottery .px23-label{color:#e0d2f1}
+.px23-lottery-ticket{display:grid;gap:16px;border:1px solid #ffffff66;padding:clamp(24px,4vw,56px)}
+.px23-lottery-ticket span{font:500 clamp(64px,10vw,140px)/.9 Space Grotesk,sans-serif;color:#d4c4ed}
+.px23-lottery-ticket strong{font:500 clamp(20px,2vw,30px)/1.2 Space Grotesk,sans-serif}
+.px23-lottery-ticket p{max-width:34ch;font-size:15px;line-height:1.5;color:#f2eaf9}
+#founder,#website-lottery{scroll-margin-top:88px}
+@media(max-width:760px){.px23-founder,.px23-lottery{grid-template-columns:1fr;gap:28px}.px23-portrait{max-width:340px}}
