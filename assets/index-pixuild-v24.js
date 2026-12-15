@@ -29,7 +29,7 @@ function Le(t){
   swap(u,"aboutHref",["/about"],d.aboutHref);
   swap(u,"externalLabel",["Personal site"],d.externalLabel);
   for(const [key,old] of [["image","/images/pixuild-studio-workspace.svg"],["detailImage","/images/pixuild-design-details.svg"],["boardImage","/images/pixuild-brand-system.webp"]]){
-   if(u[key]===old&&!u[key+"Path"]){u[key]=d[key];u[key+"Alt"]=d[key+"Alt"];u[key+"Fit"]=d[key+"Fit"]}
+   if((u[key]===old||(["https://www.pixuild.com","https://pixuild.com"].some(origin=>u[key]===origin+old||old===origin+u[key])))&&!u[key+"Path"]){u[key]=d[key];u[key+"Alt"]=d[key+"Alt"];u[key+"Fit"]=d[key+"Fit"]}
   }
   swap(r,"processHeading",["How we work"],Ie.processHeading);
   swap(r.global,"footerDescription",["Independent graphic design studio working between Newcastle upon Tyne and Dubai."],Ie.global.footerDescription);
