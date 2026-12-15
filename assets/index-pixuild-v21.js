@@ -12,8 +12,8 @@ function px23PolishContent(r){
   [["Look as professional","as the work you do."]],
   [["Build a brand","people remember."]]
  ];
- const fresh=[{line1:"Your website should",line2:"work as hard as you do."},{line1:"Show people",line2:"what you do best."},{line1:"Make it easy",line2:"to get in touch."},{line1:"Make every",line2:"pixel count."}];
- if(Array.isArray(r.statementPhrases))r.statementPhrases=r.statementPhrases.map(p=>{const i=oldPairs.findIndex(group=>group.some(([a,b])=>a===p?.line1&&b===p?.line2));return i<0?p:{...p,...fresh[i]}});
+ const fresh=[{line1:"People visit your site",line2:"for a reason."},{line1:"Show people",line2:"what you do best."},{line1:"Make it easy",line2:"to get in touch."},{line1:"Make every",line2:"pixel count."}];
+ if(Array.isArray(r.statementPhrases)){const normal=s=>String(s??"").trim().replace(/[.!?]+$/,"").toLowerCase();r.statementPhrases=r.statementPhrases.map(p=>{const i=oldPairs.findIndex(group=>group.some(([a,b])=>normal(a)===normal(p?.line1)&&normal(b)===normal(p?.line2)));return i<0?p:{...p,...fresh[i]}})};
  swap(r,"servicesHeading",{"What the studio does.":"What we do","What we do.":"What we do"});
  swap(r.studio,"heading",{"Direct, thoughtful design support.":"An independent design studio","Direct, thoughtful design support":"An independent design studio"});
  swap(r.studio,"body",{"PIXUILD is a studio based in Newcastle upon Tyne and Dubai, UAE. We offer complete branding packages, websites and content that are developed as one connected system.":"We work from Newcastle upon Tyne and Dubai, designing brand identities, websites and content. You deal directly with the people doing the work."});
