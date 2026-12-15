@@ -74,3 +74,13 @@ pixuild-cinematic-hero .px-film-controls{font-family:Arial,Helvetica,sans-serif;
 @media(max-width:900px){pixuild-cinematic-hero{height:150svh}pixuild-cinematic-hero .px-film-copy h1{font-size:clamp(38px,8.6vw,72px)}pixuild-cinematic-hero .px-film-veil{background:linear-gradient(180deg,#ededed 0%,#ededed 43%,#edededcc 50%,#ededed33 60%,transparent 72%,#17141260 100%)}.px22-project-grid{column-gap:20px}.px22-founder{gap:32px}}
 @media(max-width:640px){.px22-project-grid{grid-template-columns:1fr;gap:32px}.px22-project,.px22-project:nth-child(3n),.px22-project:nth-child(3n+1){grid-column:auto}.px22-founder{grid-template-columns:1fr}.px22-portrait{max-width:340px}.px22-section-head{align-items:flex-start;flex-wrap:wrap;gap:12px}.px22-founder-copy h2{margin-bottom:16px}.px22-section-head .px22-link{min-height:44px}.px-v7-section{padding-block:48px}}
 @media(prefers-reduced-motion:reduce){pixuild-cinematic-hero{height:auto}.px22-project *, .px9-enquiry *, .px9-service-option{transition:none!important;animation:none!important}}
+
+/* Royal purple is a brand surface, not a lighting effect. */
+.px22-founder{max-width:none;background:var(--px22-purple);color:#fff;padding-inline:max(clamp(20px,5vw,80px),calc((100vw - 78rem)/2));border:0;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.px22-founder:has(figure[hidden]){grid-template-columns:1fr}
+.px22-founder .px22-label,.px22-founder figcaption{color:#e3d8f0}
+.px22-founder .px22-link{color:#fff;text-decoration-color:#bda6df}
+.px22-founder .px22-link:focus-visible{outline-color:#fff}
+.px22-founder h2{color:#fff;max-width:15ch}
+#founder,#studio,#process{scroll-margin-top:88px}
+@media(max-width:640px){.px22-founder{grid-template-columns:1fr;padding-inline:20px}.px22-portrait{max-width:340px}}
