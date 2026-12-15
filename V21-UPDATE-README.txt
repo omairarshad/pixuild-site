@@ -1,0 +1,4 @@
+V21 review branch; main is unchanged.
+Founder portrait assets expected at images/founder-portrait.webp and images/founder-desk.webp. Generated images require founder approval before publication; desk scene is illustrative, not a documentary photograph. Missing images are hidden. Replace with approved assets before merge.
+Website Lottery is disabled by PX21_CAMPAIGN.published=false in assets/index-pixuild-v21.js. To publish, supply episode title, description, before and after screenshot URLs (matching viewport dimensions), and project URL; set published=true only after first episode and permission to share are confirmed. No unpublished business name or screenshots included.
+Comparison slider supports range input keyboard and pointer controls. Existing bridge hero, portfolio and consultation retained. Browser QA required at desktop and mobile sizes before merge; no fabricated testimonials or analytics IDs added.
