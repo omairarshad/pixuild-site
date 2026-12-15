@@ -1,7 +1,7 @@
 /* V23: existing layout and scrolling retained. Unslop by Damir Sokolovsky, CC BY 4.0. */
 :root{--px23-purple:#472080;--px23-paper:#f5f3f6;--px23-ink:#1b1720}
 ::selection{background:#472080;color:#fff}::-moz-selection{background:#472080;color:#fff}
-pixuild-cinematic-hero .px-film-art{filter:grayscale(.82)}
+pixuild-cinematic-hero .px-film-art{filter:none}
 pixuild-cinematic-hero .px-film-kicker{font-family:Inter,sans-serif;letter-spacing:.015em;text-transform:none;font-size:13px}
 .px-film-primary:hover,.px-film-play{background:#472080;color:#fff}
 .px-film-play:hover{background:#1b1720;color:#fff}
@@ -36,3 +36,31 @@ pixuild-cinematic-hero .px-film-kicker{font-family:Inter,sans-serif;letter-spaci
 .px-v8-statement .text-accent{color:#cdb7f0}
 .px-v8-statement .text-primary-foreground{color:#f5f3f6}
 .bg-foreground .group[aria-label="PIXUILD home"]>.bg-accent{background:#cdb7f0}
+
+/* V23 polish: spacing, type, copy and chrome. Preserve the original scroll choreography. */
+pixuild-cinematic-hero .px-film-art{filter:none}
+.px-film-kicker::before{display:none}
+.px-film-controls .px-film-scroll{font-family:Inter,sans-serif;text-transform:none;letter-spacing:.025em;font-weight:400}
+.px-v7-marquee-set span{font:500 13px/1.5 Inter,sans-serif;letter-spacing:0;text-transform:none;padding-inline:32px}
+.px-v7-marquee-set b{font-size:9px}
+.px10-work-heading p:empty,.px-v7-home p.font-mono:empty{display:none}
+.px10-work-heading h2{margin-top:0;font-weight:500;letter-spacing:-.045em}
+.px-v7-home .px-v7-section h2,.px23-founder h2,.px23-lottery h2{font-weight:500;letter-spacing:-.045em}
+.px-v8-statement h2{font-weight:500;line-height:.96;letter-spacing:-.045em;font-size:clamp(2.75rem,8.5vw,8.5rem)}
+.px-v7-home .px-v7-section h2{margin-top:8px}
+.px-v7-home .px9-head{margin-bottom:clamp(24px,4vw,56px)}
+.px9-service-option{min-height:80px;padding-block:20px}
+.px9-service-image figcaption,.px9-work-fallback figcaption{font:400 13px/1.5 Inter,sans-serif;padding:12px}
+.px9-deliverables li{padding-block:12px}
+.px10-studio-copy{line-height:1.65!important}
+.px18-consultation{background:none;border:1px solid #ffffff35;padding:clamp(24px,3vw,40px)}
+.px18-consultation h3{font-weight:500}
+.px18-consult-cta{border-color:#cdb7f0}
+.px-v7-contact .px9-enquiry,.px9-enquiry,.px-v7-contact .px9-enquiry:focus-within,.px9-enquiry:focus-within{box-shadow:none}
+.px9-enquiry>div:has(>label)::before,.px9-enquiry>div.grid>div::before{display:none}
+.px9-enquiry input:not([name=website]):focus,.px9-enquiry textarea:focus,.px9-enquiry select:focus{box-shadow:none;outline:2px solid #472080;outline-offset:2px}
+.px9-enquiry button[type=submit]{min-height:52px}
+.px9-enquiry button[type=submit] svg,.px-v7-link svg,.px9-service-option svg{transition:color .18s}
+.px9-enquiry button[type=submit]:hover svg,.px-v7-link:hover svg,.px9-service-option:hover svg{transform:none}
+footer .font-mono:not([aria-hidden]){font-family:Inter,sans-serif;letter-spacing:0;text-transform:none}
+@media(max-width:760px){.px9-service-option{min-height:60px;padding-block:12px}.px18-consultation{padding:20px}.px-v8-statement h2{font-size:clamp(2.5rem,10vw,4rem)}}
