@@ -1,0 +1,76 @@
+/* V22 / Royal Purple. Original art remains untouched. Unslop principles: Damir Sokolovsky, CC BY 4.0. */
+:root{--background:40 20% 95%;--foreground:267 16% 11%;--card:40 20% 98%;--card-foreground:267 16% 11%;--popover:40 20% 98%;--popover-foreground:267 16% 11%;--primary:267 16% 11%;--primary-foreground:40 20% 95%;--secondary:265 14% 91%;--secondary-foreground:267 16% 11%;--muted:265 14% 91%;--muted-foreground:267 8% 36%;--accent:264 60% 31%;--accent-foreground:0 0% 100%;--border:265 10% 80%;--input:265 10% 70%;--ring:264 60% 31%;--px22-purple:#472080;--px22-paper:#f5f4f0;--px22-ink:#1b1720;--px22-line:#d1cdd5;--px22-muted:#625c68;--px22-tint:#e9e4ef;--px9-ink:var(--px22-ink);--px9-paper:var(--px22-paper);--px9-cream:var(--px22-tint);--px9-brand:var(--px22-purple);--px9-readable:var(--px22-purple);--px9-line:var(--px22-line);--px9-dim:var(--px22-muted);--font-display:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sans-serif}
+body{background:var(--px22-paper);color:var(--px22-ink);font-family:Arial,Helvetica,sans-serif}
+.font-display,h1,h2,h3{font-family:var(--font-display)}
+.px-v7-home{--px-orange:var(--px22-purple);--px-ink:var(--px22-ink);--px-paper:var(--px22-paper)}
+.px-v7-home .uppercase,.px-v7-home .px9-label,.px-v7-home .px-v7-kicker,.px-v7-home .px9-number,.px-v7-home .px-v7-step,.px-v7-contact .uppercase{font-family:inherit;text-transform:none;letter-spacing:0}
+.px-v7-section{padding-block:clamp(48px,6.2vw,96px)}
+.px-v7-section h2,.px-v7-contact .px-v7-contact-title h2,.px21-founder h2{font-weight:500;letter-spacing:-.045em;line-height:1.04;font-size:clamp(36px,4.7vw,72px)}
+/* One deliberate motion moment: the existing bridge film. */
+pixuild-cinematic-hero{--film-paper:#ededed;--film-ink:#1b1720;--film-orange:var(--px22-purple);height:172svh;background:#ededed}
+pixuild-cinematic-hero .px-film-art{filter:grayscale(1)}
+pixuild-cinematic-hero .px-film-veil{background:linear-gradient(90deg,#ededed 0%,#ededed 17%,#edededf5 24%,#ededede0 33%,#ededed93 43%,#ededed1c 57%,transparent 68%)}
+pixuild-cinematic-hero .px-film-kicker{font:400 14px/1.5 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;color:#514b57;margin-bottom:24px}
+pixuild-cinematic-hero .px-film-copy h1{font-weight:500;letter-spacing:-.065em;line-height:.98;font-size:clamp(52px,6.2vw,112px)}
+pixuild-cinematic-hero .px-film-copy h1 span{color:var(--px22-purple)}
+pixuild-cinematic-hero .px-film-primary{background:var(--px22-purple);color:#fff;border-color:var(--px22-purple)}
+pixuild-cinematic-hero .px-film-primary:hover{background:var(--px22-ink);color:#fff}
+pixuild-cinematic-hero .px-film-secondary{color:var(--px22-ink)}
+pixuild-cinematic-hero .px-film-controls{font-family:Arial,Helvetica,sans-serif;text-transform:none;letter-spacing:0;font-size:12px}
+.px-film-track i,.px-film-mouse::before{background:var(--px22-purple)!important}
+/* Editorial work: art provides the colour, not the interface. */
+.px22-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:32px}
+.px22-section-head h2{margin:0}
+.px22-link{font-size:15px;font-weight:500;display:inline-block;color:var(--px22-purple);text-decoration:underline;text-underline-offset:5px;line-height:1.5}
+.px22-project-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:48px;align-items:start}
+.px22-project{grid-column:span 5;min-width:0}
+.px22-project:nth-child(3n+1){grid-column:span 7}
+.px22-project:nth-child(3n){grid-column:4/span 9}
+.px22-project .group>div:first-child{background:#e5e3e5}
+.px22-project .group>div:first-child>div:first-child{transform:none!important}
+.px22-project .group>div:first-child img{transform:none!important;transition:opacity .2s}
+.px22-project .group>div:first-child>div:nth-child(2),.px22-project .group>div:first-child>div:nth-child(3){display:none}
+.px22-project h3{font-size:clamp(21px,2vw,30px);font-weight:500;letter-spacing:-.025em}
+.px22-project .font-mono{font-family:inherit;text-transform:none;letter-spacing:0;font-size:13px}
+.px22-project a:focus-visible,.px22-link:focus-visible{outline:2px solid var(--px22-purple);outline-offset:5px}
+/* The actual approved portrait is the only personal photograph. */
+.px22-founder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,8vw,112px);align-items:center;border-color:var(--px22-line);padding-block:clamp(48px,7vw,112px)}
+.px22-founder:has(figure[hidden]){grid-template-columns:1fr}
+.px22-portrait{margin:0;max-width:460px}
+.px22-portrait[hidden]{display:none}
+.px22-portrait img{width:100%;height:auto;display:block}
+.px22-portrait figcaption{font-family:inherit;letter-spacing:0;font-size:13px;color:var(--px22-muted);margin-top:12px}
+.px22-founder-copy h2{margin:16px 0 24px;max-width:14ch}
+.px22-founder-copy p:not(.px22-label){font-size:clamp(16px,1.4vw,19px);line-height:1.65;max-width:47ch;margin:0 0 16px}
+.px22-label{color:var(--px22-purple);font-size:14px}
+.px22-founder-copy a{margin-top:12px}
+.px21-campaign{background:var(--px22-ink);color:var(--px22-paper);border-color:var(--px22-line)}
+.px21-compare:focus-within{outline-color:#bba1ed}
+/* Services and process. */
+.px9-service-option[aria-pressed=true]{box-shadow:inset 3px 0 var(--px22-purple)}
+.px9-service-option:hover{background:#e9e4ef66}
+.px9-service-image figcaption,.px9-work-fallback figcaption{font-family:inherit;letter-spacing:0}
+.px9-service-inner,.px9-service-image img{animation:none}
+.px9-process-band{background:var(--px22-ink);color:var(--px22-paper)}
+.px9-process-band .px9-label,.px9-process-band .px-v7-step{color:#d8c7f0}
+.px9-process-rail,.px9-pixel-traveller{display:none}
+.px9-process-band .px-v7-process-grid li{border-top:1px solid #ffffff30;padding-top:16px;transform:none!important}
+.px10-combined .px9-process-grid li:hover h3{color:#fff}
+.px18-consultation{border:0;border-top:1px solid #ffffff35;background:none;padding-inline:0;margin-bottom:0}
+.px18-consult-cta{color:#e6d9fc!important;border-color:#c7b2eb!important}
+.px10-studio-intro h2,.px18-consultation h3{color:var(--px22-paper)}
+/* Plain, accessible form; no rotating border, shine or animated fields. */
+.px-v7-contact{background:var(--px22-paper)}
+.px9-enquiry{--px13-orange:var(--px22-purple);--px13-paper:var(--px22-paper);background:transparent;border:0;padding:0;box-shadow:none}
+.px9-enquiry::before,.px9-enquiry::after,.px9-enquiry button[type=submit]::before,.px9-enquiry button[type=submit]::after,.px9-enquiry>div:has(>label)::before,.px9-enquiry>div.grid>div::before{display:none!important;animation:none!important;content:none!important}
+.px9-enquiry>div,.px9-enquiry>button{animation:none!important;transform:none!important;opacity:1!important}
+.px9-enquiry input:not([name=website]),.px9-enquiry textarea,.px9-enquiry select{background:#fff;border:1px solid #a49da9;border-radius:2px;box-shadow:none}
+.px9-enquiry input:not([name=website]):focus,.px9-enquiry textarea:focus,.px9-enquiry select:focus{outline:2px solid var(--px22-purple);outline-offset:2px;box-shadow:none;border-color:var(--px22-purple)}
+.px9-enquiry button[type=submit]{background:var(--px22-purple);color:#fff;border-radius:2px}
+.px9-enquiry button[type=submit]:hover{background:var(--px22-ink);color:#fff}
+.px16-kicker,.px16-address{font-family:inherit;letter-spacing:0;color:inherit}
+.px14-portfolio-dialog,.px14-dialog-head{background:var(--px22-paper);color:var(--px22-ink);border-color:var(--px22-line)}
+.px14-dialog-content blockquote,.px14-dialog-link{border-color:var(--px22-purple)}
+@media(max-width:900px){pixuild-cinematic-hero{height:150svh}pixuild-cinematic-hero .px-film-copy h1{font-size:clamp(38px,8.6vw,72px)}pixuild-cinematic-hero .px-film-veil{background:linear-gradient(180deg,#ededed 0%,#ededed 43%,#edededcc 50%,#ededed33 60%,transparent 72%,#17141260 100%)}.px22-project-grid{column-gap:20px}.px22-founder{gap:32px}}
+@media(max-width:640px){.px22-project-grid{grid-template-columns:1fr;gap:32px}.px22-project,.px22-project:nth-child(3n),.px22-project:nth-child(3n+1){grid-column:auto}.px22-founder{grid-template-columns:1fr}.px22-portrait{max-width:340px}.px22-section-head{align-items:flex-start;flex-wrap:wrap;gap:12px}.px22-founder-copy h2{margin-bottom:16px}.px22-section-head .px22-link{min-height:44px}.px-v7-section{padding-block:48px}}
+@media(prefers-reduced-motion:reduce){pixuild-cinematic-hero{height:auto}.px22-project *, .px9-enquiry *, .px9-service-option{transition:none!important;animation:none!important}}
