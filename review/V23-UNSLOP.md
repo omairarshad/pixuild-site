@@ -1,0 +1,5 @@
+# V23 Unslop polish
+
+Direction: independent design for real businesses; grounded, inventive, precise; Newcastle and the design workshop; the full-colour bridge film and real project work; the existing pixel mark.
+
+Spacing: aligned service rows, caption padding, contact controls, consultation panel. Colour: preserve Royal Purple and the original film colour, no decorative washes. Icons: remove novelty cursor and gratuitous arrow movement. Copy: exact legacy CMS phrases mapped at read time, preserving other edits, with clearer project headings, statements, service descriptions, process, consultation and Lottery copy. Type: quieter sentence-case metadata and moderate headline weights. Layout: existing section order and responsive layouts retained. Details: flat header, plain focus outlines, no form glow. Visuals: real portfolio and approved founder image retained. Motion: preserve cinematic hero, horizontal portfolio, marquee, statement, process rail and entrance motion; remove decorative cursor and hover movement. No writes to Supabase and no production deploy. Website Lottery stays hidden by default. Unslop by Damir Sokolovsky, CC BY 4.0.
