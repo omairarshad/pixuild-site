@@ -31,3 +31,8 @@ pixuild-cinematic-hero .px-film-kicker{font-family:Inter,sans-serif;letter-spaci
 .px23-lottery-ticket p{max-width:34ch;font-size:15px;line-height:1.5;color:#f2eaf9}
 #founder,#website-lottery{scroll-margin-top:88px}
 @media(max-width:760px){.px23-founder,.px23-lottery{grid-template-columns:1fr;gap:28px}.px23-portrait{max-width:340px}}
+
+/* Light-on-dark accent contrast for the existing scroll statement. */
+.px-v8-statement .text-accent{color:#cdb7f0}
+.px-v8-statement .text-primary-foreground{color:#f5f3f6}
+.bg-foreground .group[aria-label="PIXUILD home"]>.bg-accent{background:#cdb7f0}
