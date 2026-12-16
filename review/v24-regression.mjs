@@ -1,11 +1,12 @@
 import {readFileSync} from "node:fs";
 const get=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8").replaceAll("\r\n","\n");
-const v25=process.argv.includes("--v25");
-const v=v25?"25":"24";
+const v26=process.argv.includes("--v26");
+const v25=v26||process.argv.includes("--v25");
+const v=v26?"26":v25?"25":"24";
 const app=get("assets/index-pixuild-v"+v+".js"),hero=get("assets/pixuild-v7/hero-v"+v+".js");
-const css=get("assets/pixuild-v24.css")+(v25?get("assets/pixuild-v25.css"):"");
+const css=get("assets/pixuild-v24.css")+(v25?get("assets/pixuild-v"+v+".css"):"");
 const html=get("index.html");
-const preview=v25?readFileSync(process.argv[process.argv.indexOf("--v25")+1],"utf8"):get("review/Pixuild-V24-Preview.html");
+const preview=v25?readFileSync(process.argv[process.argv.indexOf("--v"+v)+1],"utf8"):get("review/Pixuild-V24-Preview.html");
 new Function(app.replace(/^(?:import[^;]+;)+/,""));new Function(hero);
 
 const tests=[];
@@ -34,13 +35,13 @@ check("Consultation prefilled yes",()=>fields.consultation.value==="yes");
 const mail=new Function("ce",segment("function $s(","function ")+";return $s")("hello@pixuild.com");
 check("Mailto carries consultation and details",()=>{const url=decodeURIComponent(mail({name:"Test",email:"test@example.com",company:"",need:"Website",consultation:"yes",details:"Brief"}));return url.includes("Consultation: yes")&&url.includes("Brief")});
 const code=JSON.parse(preview.match(/<script type="application\/json" id="px-sources">([\s\S]*?)<\/script>/)[1]);
-check("Preview application exactly matches production",()=>code[v25?"index-pixuild-v25.js":"index-pixuild-v21.js"]===app);
-check("Preview hero exactly matches production",()=>code[v25?"hero-v25.js":"hero-v14.js"]===hero);
+check("Preview application exactly matches production",()=>code[v25?"index-pixuild-v"+v+".js":"index-pixuild-v21.js"]===app);
+check("Preview hero exactly matches production",()=>code[v25?"hero-v"+v+".js":"hero-v14.js"]===hero);
 check("No blocking splash",()=>!app.includes("Loading saved content"));
 check("Mobile menu dialog semantics",()=>app.includes('role:"dialog","aria-modal":true')&&app.includes('ev.key==="Escape"'));
 if(v25){
   check("Native mobile service picker",()=>app.includes('className:"p25-picker"')&&app.includes("choose(Number(ev.target.value))"));
-  check("V25 entry points",()=>["index-pixuild-v25.js","pixuild-v25.css","hero-v25.js"].every(p=>html.includes(p)));
+  check("Versioned assets",()=>["index-pixuild-v"+v+".js","pixuild-v"+v+".css","hero-v"+v+".js"].every(p=>v26?html.includes(p):get("assets/"+(p.startsWith("hero")?"pixuild-v7/":"")+p).length>0));
   check("Live frame remains eager",()=>app.includes('loading:"eager",onLoad:loaded')&&app.includes('e.jsx(Px25EmbeddedSite,{project})'));
   check("V24 embedded project implementation preserved",()=>{
     const previous=get("assets/index-pixuild-v24.js");
@@ -51,13 +52,22 @@ if(v25){
   check("No forced work scroll",()=>!app.includes("px10-work-track")&&app.includes('className:"p25-spread"'));
   check("Observer cleanup",()=>app.includes("return () => observer.disconnect()"));
   check("Reduced motion fallback",()=>hero.includes("reduced.matches")&&css.includes("@media(prefers-reduced-motion:no-preference)"));
-  check("Illustrative studio defaults only",()=>app.includes('const custom=t[key]!==Ie.studio[key]')&&app.includes('src:custom ? t[key]'));
+  if(!v26)check("Illustrative studio defaults only",()=>app.includes('const custom=t[key]!==Ie.studio[key]')&&app.includes('src:custom ? t[key]'));
 }else check("Mobile accordion inline",()=>app.includes("mobile&&index===i&&panel"));
-check("Lottery remains gated",()=>app.includes("PX21_CAMPAIGN={published:false"));
+if(v26){
+ check("Introduction visible by default",()=>legacy.sectionVisibility.lottery && app.includes("First redesign in progress"));
+ check("No episode by default",()=>!legacy.lottery.published && legacy.lottery.slug==="");
+ check("CMS introduction and visibility",()=>{const v=Le({lottery:{title:"Title"},sectionVisibility:{lottery:false}});return v.lottery.title==="Title"&&!v.sectionVisibility.lottery});
+ check("Publication requires released project",()=>app.includes("release.published && projects.find")&&app.includes("item.published && item.slug===release.slug"));
+ check("No monthly promise",()=>!/each month|every month|monthly/i.test(segment("function Px21Campaign","function Os")));
+ check("Portrait only",()=>!app.includes("drawing-desk")&&app.includes("ncm-construction.svg"));
+ check("Process rail and steps",()=>app.includes("Px26Steps")&&css.includes("--rail")&&css.includes("--phase"));
+ check("Cinematic stage",()=>!css.includes("--aperture")&&!hero.includes("calc(-46vw"));
+}else check("Lottery remains gated",()=>app.includes("PX21_CAMPAIGN={published:false"));
 check("404 route",()=>app.includes('path:"*",element:e.jsx(Lr404'));
 check("Single active CSS",()=>((html.match(/rel="stylesheet"/g)||[]).length===1));
 check("No form observer",()=>!html.includes("form-motion-v13"));
-check("No form scroll opacity timeline",()=>!css.includes("animation-timeline:view()"));
+check("No form scroll opacity timeline",()=>!/[^{}]*(?:enquiry|contact)[^{}]*\{[^}]*animation-timeline\s*:\s*view\(/.test(css));
 check("No IBM Plex Mono",()=>!css.includes("IBM Plex Mono"));
 check("Mobile hero static",()=>hero.includes("mobile.matches"));
 check("Review prevents enquiry submission",()=>preview.includes('Review only — no enquiry was sent.')&&preview.includes('url.includes("send-enquiry.php")'));

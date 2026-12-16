@@ -1,0 +1,16 @@
+# V26 motion and attribution register
+
+Creative Engine was checked against origin/main at 9676ca8. Design Studio, Interface, Motion, Scroll Studio and QA informed the process. [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), informed the reduction in imagery, copy and ornamental controls. The motion implementations are original changes to Pixuild's existing code.
+
+| Reference | Finding and disposition |
+|---|---|
+| [Kawai](https://kawai-text-animation.pages.dev/) | Live gallery and prior individual Chrome replays of 04 Slide Up, 40 Roll In Bottom, 51 Block Reveal, 53 Tracking Contract, 60 Unfold Vertical, 62 Outline To Solid and 74 Staircase. Choose short cut lettering and block masks. Avoid tracking reflow and slow letter substitution. |
+| [21st.dev](https://21st.dev/) and [scroll collection](https://21st.dev/community/components/explore/scroll-animation-component) | Revisited the catalogue and Image Expansion, Hero Shutter Text and Motion Footer examples. Scale contrast and a masked title transfer well. Avoid full component imports, GSAP curtains and a second carousel. Source access and terms vary by creator. |
+| [CDX-SCROLLBASEDLAYOUTANIMATIONS](https://tympanus.net/Development/ScrollBasedLayoutAnimations/) and [CDX-CONTENTLAYOUTTRANSITION](https://tympanus.net/Development/ContentLayoutTransition/) | Catalogue lists MIT code with separate asset rights. Direct demos hit connection checks. Considered expanding crops and gallery rearrangement. Kept the former to preserve reading order. |
+| [GSV-IMAGE-CLIP-REVEAL](https://gsapvault.com/effects/image-clip-reveal) | Catalogue lists MIT. A single CSS polygon plus a native view timeline gives the desired entry without a runtime import. |
+| [RB-C-PIXEL-TRANSITION](https://reactbits.dev/c/animations/pixel-transition) and [RB-C-MASKED-HEADING](https://reactbits.dev/c/text-animations/masked-heading) | Catalogue lists MIT plus Commons Clause. Demo access partly obscured by promotion. Original stepped mask and independent headline clips avoid a large grid of animated nodes. |
+| [MPR-IMAGE-COMPARISON](https://motion-primitives.com/docs/image-comparison) | Catalogue lists MIT. Reviewed the draggable split. Pixuild already has an episode comparison. A native range also works by touch and keyboard for the campaign print. |
+| Scroll Studio, SP-WORDS-STAGGER and HV-IMAGE-PIXEL-REVEAL | Studied the reversible scene model and catalogue alternatives. Use the same underlying travel in either direction. No purchased assets or upstream code copied. |
+| Anime.js, GSAP and PixiJS | Considered timed SVG choreography, scroll timelines and sprite batching respectively. These scenes need only a handful of paths and transforms. Native CSS and the existing React and Motion runtime avoid new dependency, licence and cleanup obligations. |
+
+**Assets.** The film, project images, portrait, wordmark, NCM drawing and fonts are existing Pixuild assets or existing integrations. The process drawings and slider artwork are new vector and CSS compositions. No external library, reference image or new stock asset was adopted. Catalogue licensing notes are for discovery and do not grant reuse rights.
