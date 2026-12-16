@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 600">
+ <title>Illustrated workstation with NCM identity artwork, type proofs and colour swatches</title>
+ <defs>
+  <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#262032" stroke-width=".9"/></pattern>
+  <pattern id="keys" width="20" height="17" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="16" height="14" fill="#f7f1ed" stroke="#242034" stroke-width="1.3"/></pattern>
+  <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#4c3c65"/></pattern>
+  <path id="mark" d="M0 98V30L72 102M18 102V70M0 2L41 41L83 2M45 60L83 24V96M0 16L21 37" stroke="currentColor" fill="none" stroke-width="5.5"/>
+  <g id="pen"><path d="M0 0h9v124l-4.5 17L0 124z" fill="#fff7ee"/><path d="M5 4v116M0 122h9" stroke="#37274b"/><path d="M0 0h9v17H0z"/></g>
+  <g id="book"><path d="M0 0h72v270H0z"/><path d="M9 0v270M17 24h43M17 31h43M17 249h43" stroke-width="2"/></g>
+ </defs>
+ <path fill="#cdb7f0" d="M0 0h1020v600H0z"/>
+ <path fill="#e9dff5" d="M0 0h600L165 375H0zM721 0h140L456 362H310z"/>
+ <g stroke="#221933" stroke-width="3" stroke-linejoin="round" fill="#221933">
+  <path fill="#faf4eb" d="M0 351h1020v249H0z"/>
+  <path fill="url(#h)" stroke="none" d="M0 351h1020l-75 28H61L0 429zM330 396H800L630 440H218z"/>
+  <g transform="translate(741 81)">
+   <use href="#book" fill="#f9f4eb"/><use href="#book" x="72" fill="#6741a0"/>
+   <use href="#book" x="147" fill="#f0b844" transform="rotate(12 147 268)"/>
+   <path d="M90 20v131h39V20z" fill="#f9f4eb"/>
+   <text x="119" y="30" transform="rotate(90 119 30)" font-family="Arial" font-weight="bold" font-size="16" stroke="none">Neue Grafik</text>
+   <text transform="translate(49 43) rotate(90)" font-size="24" font-family="serif" stroke="none">Type &amp; Image</text>
+  </g>
+  <path fill="#b69adf" d="M-36 0H87v331H-36z"/>
+  <path fill="url(#dots)" d="M0 0h75v309H0"/>
+  <path d="M357 397l31-18h130l29 18v9H357z"/>
+  <path fill="#e2d8f4" d="M395 265v94l-38 38h190l-35-38v-94z"/>
+  <path fill="url(#h)" d="M395 332v27l-37 38h21l40-38v-27z"/>
+  <path d="M172 22H728V329H172z" transform="translate(7 5)"/>
+  <rect x="169" y="17" width="559" height="310" rx="10" fill="#2a223b"/>
+  <path fill="#f7f2eb" d="M184 33H714V306H184z"/>
+  <path fill="#a896b8" d="M184 33H714V51H184z"/>
+  <path fill="#e8e3ec" d="M184 51H714V306H184z"/>
+  <g stroke="none"><circle cx="195" cy="42" r="4"/><circle cx="207" cy="42" r="4"/><circle cx="219" cy="42" r="4"/></g>
+  <path fill="#fbf5ea" d="M225 74H400V277H225z"/>
+  <path fill="#101c2c" d="M411 74H586V277H411z"/>
+  <g stroke="none" color="#101c2c">
+   <use href="#mark" transform="translate(288 105) scale(.60)" color="#b98a41"/>
+   <text x="247" y="221" font-family="Georgia,serif" font-size="62" fill="#101c2c">NCM</text>
+   <text x="248" y="239" font-family="Arial" font-size="11" letter-spacing="2.6">ACCOUNTANTS</text>
+   <use href="#mark" transform="translate(451 115) scale(1.16)" color="#dcb778"/>
+  </g>
+  <g stroke-width="1.3" stroke="#83acbc" fill="#f5f3f6">
+    <path fill="none" d="M443 108H554V241H443z"/>
+    <path d="M440 105h6v6h-6zM551 105h6v6h-6zM551 238h6v6h-6zM440 238h6v6h-6z"/>
+  </g>
+  <path stroke="white" stroke-width="1.5" d="M548 213l3 23 5-6 6 10 5-3-6-10 7-1z"/>
+  <path fill="#fff8ef" d="M609 51H714V306H609zM184 51H207V306H184z"/>
+  <g stroke-width="1.5"><path d="M191 61l9 7-5 1-3 5zM191 82h9v9h-9zM191 106l9-9M191 115h9m-5 0v10M191 145l9-9M190 165h8v8h-8z"/>
+   <path d="M620 65h61M620 72h44M620 144h63M620 151h74M620 180h21M620 193h66M620 213h40M620 224h76M620 236h61M620 254h40"/>
+   <path fill="#101c2c" d="M620 87h24v24h-24z"/><path fill="#dcb778" d="M648 87h24v24h-24z"/><path fill="#f5edda" d="M676 87h24v24h-24z"/>
+  </g>
+  <g transform="translate(25 80) rotate(-7 70 310)">
+   <use href="#pen" transform="translate(50 160) rotate(158)" fill="#b49ed5"/>
+   <use href="#pen" transform="translate(79 171) rotate(179)" fill="#d9ad45"/>
+   <use href="#pen" transform="translate(86 180) rotate(197)" fill="#482080"/>
+   <use href="#pen" transform="translate(105 161) rotate(203)" fill="#101c2c"/>
+  </g>
+  <path fill="#8057ae" d="M41 200h111l-15 183H56z"/><path fill="url(#h)" d="M41 200h33l7 183H56z"/>
+  <path fill="#cdb7f0" d="M19 386h141l6 15H9z"/>
+  <g transform="matrix(1 0 -.28 .87 290 423)">
+   <path d="M0 0H375v83H0z"/><path fill="#e8e3ec" d="M0 0H375v77H0z"/>
+   <path fill="url(#keys)" d="M7 5H366V72H7z"/><path fill="#f7f1ed" d="M102 52h141v19H102z"/>
+  </g>
+  <g transform="translate(780 345) rotate(15)">
+   <path d="M4 5h286v250H4z"/><path fill="#f7efe2" d="M0 0h286v250H0z"/>
+   <use href="#mark" transform="translate(37 38) scale(.8)" color="#101c2c"/>
+   <path stroke-width="1.3" d="M18 40h114M18 118h114M37 15v120M103 15v120M144 47h99M144 56h73M144 65h85"/>
+   <path fill="#101c2c" d="M28 153h64v59H28z"/><path fill="#dcb778" d="M97 153h64v59H97z"/>
+  </g>
+  <use href="#pen" transform="translate(757 418) rotate(38) scale(1.3)" fill="#efb349"/>
+  <g transform="translate(-20 493) rotate(-16)">
+   <path fill="#e8e3ec" d="M0 0h174v204H0z"/><path fill="#d8b778" d="M176 0h130v204H176z"/>
+   <text x="10" y="94" font-size="95" stroke="none" font-family="Georgia,serif">Aa</text>
+   <path d="M190 26h82M190 34h62M190 42h69"/>
+  </g>
+ </g>
+</svg>
