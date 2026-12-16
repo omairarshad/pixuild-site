@@ -36,7 +36,6 @@
         return tile;
       }));
       if(this.closest('.px-film-group')){
-        this.dataset.study=(window.PX_STUDY||new URLSearchParams(location.search).get('study'))==='B'?'B':'A';
         // The H1 retains its complete accessible name. Only the visual line moves.
         line.className='px-film-type';
         stage.append(line,this.querySelector('.px-film-actions'));
@@ -58,7 +57,6 @@
       const fallback=()=>{v.classList.remove('px-film-ready');treeVisibility();poster.src=asset('tyne-end-v5.webp');};
       const seek=()=>{if(!loaded||failed||staticMode()||v.seeking)return;const t=visualTime(desired)*Math.max(0,v.duration-1/24);if(Math.abs(t-v.currentTime)<0.018&&lastSeek>=0)return;lastSeek=t;try{v.currentTime=t;}catch{failed=true;this.classList.add('px-film-static');fallback();}};
       const update=()=>{raf=0;
-        if(this.dataset.study==='B')this.toggleAttribute('data-dark-header',stage.getBoundingClientRect().bottom>70);
         if(!v.seeking)syncTree();progress=staticMode()?1:clamp(-(mobileRun()?run:this).getBoundingClientRect().top/range());desired=progress;if(run)stage.style.setProperty('--built',progress);if(mobileRun())run.style.setProperty("--remaining-travel",((1-progress)*range())+"px");if(mobile.matches&&hint){const label=progress>=.99?'Explore work':'Scroll to build';if(hint.textContent!==label)hint.textContent=label;}bar.style.transform='scaleX('+progress+')';const spread=staticMode()?0:clamp((progress-.35)/.65);
         stage.style.setProperty('--build',spread.toFixed(4));
         this.dataset.progress=progress.toFixed(4);seek();};
