@@ -46,10 +46,12 @@
       const reduced=matchMedia('(prefers-reduced-motion: reduce)');const saveData=!!navigator.connection?.saveData;const mobile=matchMedia('(max-width:900px)');const staticMode=()=>reduced.matches||saveData;
       let raf=0,desired=0,loaded=false,failed=false,lastSeek=-1,progress=0;
       const hint=stage.querySelector('.px-film-scroll > span:nth-child(2)');
-      const range=()=>Math.max(1,this.offsetHeight-stage.offsetHeight);
+      const run=this.closest('.px-film-run');
+      const mobileRun=()=>mobile.matches&&run&&getComputedStyle(run).display==='block';
+      const range=()=>Math.max(1,mobileRun()?run.offsetHeight-this.parentElement.offsetHeight:this.offsetHeight-stage.offsetHeight);
       const fallback=()=>{v.classList.remove('px-film-ready');treeVisibility();poster.src=asset('tyne-end-v5.webp');};
       const seek=()=>{if(!loaded||failed||staticMode()||v.seeking)return;const t=visualTime(desired)*Math.max(0,v.duration-1/24);if(Math.abs(t-v.currentTime)<0.018&&lastSeek>=0)return;lastSeek=t;try{v.currentTime=t;}catch{failed=true;this.classList.add('px-film-static');fallback();}};
-      const update=()=>{raf=0;if(!v.seeking)syncTree();progress=staticMode()?1:clamp(-this.getBoundingClientRect().top/range());desired=progress;if(mobile.matches&&hint){const label=progress>=.99?'Explore work':'Scroll to build';if(hint.textContent!==label)hint.textContent=label;}bar.style.transform='scaleX('+progress+')';const spread=staticMode()?0:clamp((progress-.35)/.65);
+      const update=()=>{raf=0;if(!v.seeking)syncTree();progress=staticMode()?1:clamp(-(mobileRun()?run:this).getBoundingClientRect().top/range());desired=progress;if(mobileRun())run.style.setProperty("--remaining-travel",((1-progress)*range())+"px");if(mobile.matches&&hint){const label=progress>=.99?'Explore work':'Scroll to build';if(hint.textContent!==label)hint.textContent=label;}bar.style.transform='scaleX('+progress+')';const spread=staticMode()?0:clamp((progress-.35)/.65);
         stage.style.setProperty('--build',spread.toFixed(4));
         this.dataset.progress=progress.toFixed(4);seek();};
       const schedule=()=>{if(!raf)raf=requestAnimationFrame(update);};

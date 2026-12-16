@@ -394,16 +394,25 @@ body:has(.v27-nom) header.fixed{
 @keyframes studio-send{from{background-size:3% 100%}to{background-size:100% 100%}}
 @keyframes studio-check{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 
+.px-film-run,.px-film-group{display:contents}
 @media(max-width:900px){
- pixuild-cinematic-hero:not(.px-film-static){height:194svh!important}
- pixuild-cinematic-hero:not(.px-film-static) .px-film-stage{position:sticky!important;top:0;height:100svh;min-height:0}
- pixuild-cinematic-hero .px-film-art{height:62%;inset:auto 0 0}
- pixuild-cinematic-hero .px-film-art :is(img,video){object-position:48% center}
- pixuild-cinematic-hero .px-film-veil{background:linear-gradient(180deg,#f5f3f6 0 35%,#f5f3f6ed 41%,#f5f3f680 48%,transparent 58%,transparent 85%,#17112499 100%)}
- pixuild-cinematic-hero .px-film-controls{bottom:max(22px,env(safe-area-inset-bottom));display:flex}
- pixuild-cinematic-hero .px-film-scroll{display:flex;color:white}
- pixuild-cinematic-hero .px-film-track{width:clamp(68px,23vw,150px);height:3px;background:#ffffff80}
- pixuild-cinematic-hero .px-film-track i{background:white}
+ .px-film-run:has(pixuild-cinematic-hero:not(.px-film-static)){display:block}
+ .px-film-group #work{scroll-margin-top:calc(64px - var(--remaining-travel,0px))}
+ .px-film-run:has(pixuild-cinematic-hero:not(.px-film-static)) .px-film-group{display:block;position:sticky;top:0}
+ pixuild-cinematic-hero:not(.px-film-static){height:auto!important}
+ .px-film-run:has(pixuild-cinematic-hero:not(.px-film-static))::after{content:"";display:block;height:clamp(300px,52svh,520px)}
+ pixuild-cinematic-hero .px-film-stage{display:flex;flex-direction:column;height:auto!important;min-height:0;padding-top:clamp(74px,10svh,110px)}
+ pixuild-cinematic-hero:not(.px-film-static) .px-film-stage{position:relative!important;top:0}
+ pixuild-cinematic-hero .px-film-copy{order:0;position:relative;inset:auto;margin:0 5vw 18px}
+ pixuild-cinematic-hero .px-film-art{order:1;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:958/540;z-index:0}
+ pixuild-cinematic-hero .px-film-art :is(img,video){object-fit:contain;object-position:center}
+ pixuild-cinematic-hero .px-film-tree-plate{mask-size:contain!important;-webkit-mask-size:contain!important}
+ pixuild-cinematic-hero .px-film-veil{display:none}
+ pixuild-cinematic-hero .px-film-controls{position:static;order:2;display:flex;padding:12px 5vw}
+ pixuild-cinematic-hero .px-film-scroll{display:flex;color:var(--royal)}
+ pixuild-cinematic-hero .px-film-track{width:clamp(68px,23vw,150px);height:3px;background:#47208035}
+ pixuild-cinematic-hero .px-film-track i{height:100%;background:var(--royal)}
+ pixuild-cinematic-hero.px-film-static .px-film-controls{display:none}
  pixuild-cinematic-hero .px-film-actions a{min-height:44px;display:inline-flex;align-items:center}
  .p25-process li{display:block;padding-bottom:12px}
  .p25-process .v26-study{width:min(83%,300px);margin:0 0 18px}
@@ -428,7 +437,7 @@ body:has(.v27-nom) header.fixed{
 }
 @keyframes portrait-in{from{clip-path:inset(12% 0 0);transform:translateY(10px)}to{clip-path:inset(0)}}
 @media(max-width:900px) and (max-height:600px){
- pixuild-cinematic-hero .px-film-copy{top:60px}
+ pixuild-cinematic-hero .px-film-stage{padding-top:60px}
  pixuild-cinematic-hero .px-film-copy h1{font-size:clamp(26px,7vh,42px)}
  pixuild-cinematic-hero .px-film-kicker{margin-bottom:6px}
  pixuild-cinematic-hero .px-film-actions{margin-top:8px}
