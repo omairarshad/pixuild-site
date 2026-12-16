@@ -26,11 +26,11 @@ const bootstrap=old.slice(old.lastIndexOf("<script>"))
   .replace(/app=app\.replace\(\/.*\napp=app\.split.*\napp=app\.replaceAll.*\n/,
     "app=app.replace('const [failed, setFailed]', 'src=window.pxFile(src);const [failed, setFailed]').replace('src:\"/images/pixuild-brand-system.webp\"','src:window.pxFile(\"/images/pixuild-brand-system.webp\")');\n");
 const guarded=bootstrap.replace('url.includes("send-enquiry.php")','url.includes("send-enquiry.php")||url.includes("send-nomination.php")');
-const page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pixuild V27</title><style>'+css+'</style></head><body><div id="root"></div><p hidden role="alert" id="review-error"></p>'+
+const page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pixuild V27.1</title><style>'+css+'</style></head><body><div id="root"></div><p hidden role="alert" id="review-error"></p>'+
   '<script type="application/json" id="px-sources">'+json(source)+'</script>'+
   '<script type="application/json" id="px-media">'+json(files)+'</script>'+
   '<script>const media=JSON.parse(document.getElementById("px-media").textContent), cache={};'+
   'window.pxFile=key=>{if(!media[key])return key;const type=key.endsWith(".mp4")?"video/mp4":key.endsWith(".svg")?"image/svg+xml":"image/webp";return cache[key]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(media[key]),v=>v.charCodeAt(0))],{type}))};</script>'+
   guarded;
 if(!bootstrap.includes('url.includes("send-enquiry.php")')||bootstrap.includes("LIVE+")||bootstrap.includes("const btn="))throw Error("Review guard mismatch");
-writeFileSync(process.argv[2]||"Pixuild-V27-Preview.html",page);
+writeFileSync(process.argv[2]||"Pixuild-V27.1-Preview.html",page);
