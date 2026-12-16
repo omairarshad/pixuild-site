@@ -149,7 +149,7 @@ function pxUnit(v){return Math.min(1,Math.max(0,v))}
 function ws({phrases,footerLeft,footerRight}){
   const lines=phrases?.length?phrases:Tt;
   const ref=useScene((node,box,still)=>{
-    const p=pxUnit(-box.top/Math.max(1,box.height-innerHeight));
+    const p=pxUnit(-box.top/Math.max(1,box.height-node.firstChild.offsetHeight));
     const beat=p*(lines.length-.5);
     node.style.setProperty("--progress",p);
     Array.from(node.firstChild.querySelectorAll("p")).forEach((line,i)=>{
