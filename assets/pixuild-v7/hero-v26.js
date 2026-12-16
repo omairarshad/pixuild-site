@@ -35,6 +35,11 @@
         tile.style.setProperty('--i', i);
         return tile;
       }));
+      if(this.closest('.px-film-group')){
+        // The H1 retains its complete accessible name. Only the visual line moves.
+        line.className='px-film-type';
+        stage.append(line,this.querySelector('.px-film-actions'));
+      }
       const treePlate=document.createElement('img');treePlate.className='px-film-tree-plate';treePlate.alt='';treePlate.setAttribute('aria-hidden','true');treePlate.decoding='async';
       Object.assign(treePlate.style,{opacity:'0',pointerEvents:'none',maskSize:'cover',webkitMaskSize:'cover',maskRepeat:'no-repeat',webkitMaskRepeat:'no-repeat'});
       let treeIndex=-1,treeCallback=0;
@@ -43,19 +48,24 @@
       const onTreeLoad=()=>{syncTree();treeVisibility();};treePlate.addEventListener('load',onTreeLoad);treePlate.src=asset('tyne-start-v5.webp');v.after(treePlate);
       const presented=(_now,meta)=>{syncTree(meta.mediaTime);treeVisibility();treeCallback=v.requestVideoFrameCallback(presented);};
       if(typeof v.requestVideoFrameCallback==='function')treeCallback=v.requestVideoFrameCallback(presented);
-      const reduced=matchMedia('(prefers-reduced-motion: reduce)');const saveData=!!navigator.connection?.saveData;const mobile=matchMedia('(max-width:900px)');const staticMode=()=>reduced.matches||saveData||mobile.matches;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)');const saveData=!!navigator.connection?.saveData;const mobile=matchMedia('(max-width:900px)');const staticMode=()=>reduced.matches||saveData;
       let raf=0,desired=0,loaded=false,failed=false,lastSeek=-1,progress=0;
-      const range=()=>Math.max(1,this.offsetHeight-stage.offsetHeight);
+      const hint=stage.querySelector('.px-film-scroll > span:nth-child(2)');
+      const run=this.closest('.px-film-run');
+      const mobileRun=()=>mobile.matches&&run&&getComputedStyle(run).display==='block';
+      const range=()=>Math.max(1,mobileRun()?run.offsetHeight-this.parentElement.offsetHeight:this.offsetHeight-stage.offsetHeight);
       const fallback=()=>{v.classList.remove('px-film-ready');treeVisibility();poster.src=asset('tyne-end-v5.webp');};
-      const seek=()=>{if(!loaded||failed||staticMode()||v.seeking)return;const t=visualTime(desired)*Math.max(0,v.duration-1/24);if(Math.abs(t-v.currentTime)<0.018&&lastSeek>=0)return;lastSeek=t;try{v.currentTime=t;}catch{failed=true;fallback();}};
-      const update=()=>{raf=0;if(!v.seeking)syncTree();progress=staticMode()?1:clamp(-this.getBoundingClientRect().top/range());desired=progress;bar.style.transform='scaleX('+progress+')';const spread=staticMode()?0:clamp((progress-.35)/.65);
+      const seek=()=>{if(!loaded||failed||staticMode()||v.seeking)return;const t=visualTime(desired)*Math.max(0,v.duration-1/24);if(Math.abs(t-v.currentTime)<0.018&&lastSeek>=0)return;lastSeek=t;try{v.currentTime=t;}catch{failed=true;this.classList.add('px-film-static');fallback();}};
+      const update=()=>{raf=0;
+        if(!v.seeking)syncTree();progress=staticMode()?1:clamp(-(mobileRun()?run:this).getBoundingClientRect().top/range());desired=progress;if(run)stage.style.setProperty('--built',progress);if(mobileRun())run.style.setProperty("--remaining-travel",((1-progress)*range())+"px");if(mobile.matches&&hint){const label=progress>=.99?'Explore work':'Scroll to build';if(hint.textContent!==label)hint.textContent=label;}bar.style.transform='scaleX('+progress+')';const spread=staticMode()?0:clamp((progress-.35)/.65);
         stage.style.setProperty('--build',spread.toFixed(4));
         this.dataset.progress=progress.toFixed(4);seek();};
       const schedule=()=>{if(!raf)raf=requestAnimationFrame(update);};
+      v.muted=true;v.playsInline=true;
       const ready=()=>{if(!Number.isFinite(v.duration)||v.duration<=0)return;loaded=true;seek();};
       const reveal=()=>{if(v.readyState>=2&&!staticMode()&&!failed)v.classList.add('px-film-ready');syncTree();treeVisibility();seek();};
-      const error=()=>{if(!staticMode()){failed=true;fallback();}};
-      const load=()=>{if(staticMode()){fallback();return;}poster.src=asset('tyne-start-v5.webp');if(!v.getAttribute('src')){failed=false;lastSeek=-1;v.preload='auto';v.src=asset(matchMedia('(max-width: 900px)').matches?'tyne-build-v5-mobile.mp4':'tyne-build-v5.mp4');v.load();}else reveal();};
+      const error=()=>{if(!staticMode()){failed=true;this.classList.add('px-film-static');fallback();}};
+      const load=()=>{if(staticMode()){fallback();return;}poster.src=asset('tyne-start-v5.webp');const url=asset(mobile.matches?'tyne-build-v5-mobile.mp4':'tyne-build-v5.mp4');if(v.getAttribute('src')!==url){loaded=false;failed=false;lastSeek=-1;v.preload='auto';v.src=url;v.load();}else reveal();};
       const motion=()=>{this.classList.toggle('px-film-static',staticMode());if(staticMode()){fallback();v.removeAttribute('src');v.load();loaded=false;}else load();schedule();};
       v.addEventListener('loadedmetadata',ready);v.addEventListener('loadeddata',reveal);v.addEventListener('seeked',reveal);v.addEventListener('error',error);window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});reduced.addEventListener('change',motion);mobile.addEventListener('change',motion);
       const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){load();observer.disconnect();}},{rootMargin:'250px'});observer.observe(this);this.classList.toggle('px-film-static',staticMode());if(staticMode())fallback();schedule();

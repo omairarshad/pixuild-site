@@ -32,7 +32,9 @@ function field(string $name, int $max, bool $required=false): string {
 function publicLink(string $key): string {
     $link=field($key,2048);
     if ($link==='') return 'Not supplied';
+    if (!preg_match('~^[a-z][a-z0-9+.-]*://~i',$link)) $link='https://'.$link;
     if (!preg_match('~^https?://~i',$link) || !filter_var($link,FILTER_VALIDATE_URL)
+        || !preg_match('~^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\\.[a-z0-9-]+$~i', (string)parse_url($link,PHP_URL_HOST))
         || parse_url($link,PHP_URL_USER)!==null) respond(400,false,'Use a valid public web address.');
     return $link;
 }
