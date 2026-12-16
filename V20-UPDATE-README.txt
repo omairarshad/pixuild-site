@@ -1,2 +1,0 @@
-V20: MyHijama portfolio support using existing Wang Studio preview protocol.
-In /admin, choose Create MyHijama draft, add approved cover media and save. Publish only after the new MyHijama release is public and its Pixuild-only framing bridge is deployed. Existing project data and schema unchanged. Both projects use their fixed HTTPS origins, source checks, automatic device sizing and original iframe sandbox. The existing direct website link is retained in the preview. No changes to Wang Studio draft defaults.
