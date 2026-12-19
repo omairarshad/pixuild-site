@@ -489,29 +489,25 @@ function Px21Founder({content:a}){
 function Px21Comparison({before,after}){const [value,setValue]=x.useState(50);return e.jsxs("div",{className:"px21-compare",children:[e.jsx("img",{src:before,alt:"Original website"}),e.jsx("img",{src:after,alt:"Redesigned website",style:{clipPath:"inset(0 "+(100-value)+"% 0 0)"}}),e.jsx("span",{className:"px21-handle",style:{left:value+"%"},children:"↔"}),e.jsx("span",{className:"px21-after",children:"AFTER"}),e.jsx("span",{className:"px21-before",children:"BEFORE"}),e.jsx("input",{type:"range",min:0,max:100,value,onChange:v=>setValue(Number(v.target.value)),"aria-label":"Reveal redesigned website"})]})}
 function Px21Campaign({content}){
   const {projects}=ht();
-  const [split,setSplit]=x.useState(68);
   // Public settings contain only a released project slug. Never store draft details here.
   const release=content.lottery;
   const cms=He();
   const project=cms.source==="supabase"&&!cms.loading&&!cms.error&&release.published===true && projects.find(item=>item.published && item.slug===release.slug);
   const episode=project && project.gallery?.length>=2 ? project:null;
-  const artwork=(ink)=>e.jsxs("div",{className:ink?"v26-ink":"v26-plan","aria-hidden":true,children:[
-    e.jsx("span",{children:"PIXUILD  /  WEB DESIGN"}),
-    e.jsx("b",{children:"01"}),
-    e.jsx("i",{}),
-    e.jsx("span",{children:"IN DEVELOPMENT"})
-  ]});
   return e.jsx("section",{id:"website-lottery",children:e.jsxs("div",{className:"p25-wrap v26-lottery",children:[
     e.jsxs("div",{children:[e.jsx("h2",{children:release.title}),e.jsx("p",{children:release.intro}),e.jsx("p",{children:release.detail}),e.jsx($,{to:nominationPath,className:"v27-link",children:"Nominate a business ↗"})]}),
     episode?e.jsxs("div",{children:[
       e.jsx(Px21Comparison,{before:episode.gallery[0].url,after:episode.gallery[1].url}),
       e.jsxs($,{to:"/work/"+encodeURIComponent(episode.slug),children:[episode.title," ↗"]})
-    ]}):e.jsxs("figure",{children:[
-      e.jsxs("div",{className:"v26-print",style:{"--split":split+"%"},children:[
-        artwork(false),artwork(true),e.jsx("span",{className:"v26-handle","aria-hidden":true,children:"↔"}),
-        e.jsx("input",{type:"range",min:0,max:100,value:split,"aria-label":"Reveal the campaign artwork",onChange:ev=>setSplit(Number(ev.target.value))})
+    ]}):e.jsxs("a",{href:"https://proven.pixuild.com/",className:"px-proven-episode",style:{display:"block",minWidth:0,textDecoration:"none",color:"var(--royal)"},children:[
+      e.jsxs("div",{style:{position:"relative"},children:[
+        e.jsx("img",{src:"/assets/lottery-proven-01.svg",alt:"Raspberry jam doughnut splitting open",width:1400,height:875,loading:"lazy",style:{display:"block",width:"100%",height:"auto"}}),
+        e.jsx("span",{style:{position:"absolute",top:"5%",left:"4%",background:"var(--royal)",color:"#fff",padding:"8px 12px",font:"600 13px monospace",letterSpacing:".05em"},children:"EPISODE 01"})
       ]}),
-      e.jsx("figcaption",{children:"First redesign in progress. Slide to explore the campaign artwork."})
+      e.jsxs("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"8px 16px",flexWrap:"wrap",marginTop:16},children:[
+        e.jsx("strong",{style:{font:"600 clamp(24px,2.4vw,40px)/1.1 var(--display)",letterSpacing:"-.04em"},children:"Proven Goods Co."}),
+        e.jsx("span",{style:{font:"500 16px Inter,sans-serif",textDecoration:"underline",textUnderlineOffset:4},children:"View case study ↗"})
+      ]})
     ]})
   ]})});
 }
